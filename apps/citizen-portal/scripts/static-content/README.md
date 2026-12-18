@@ -61,6 +61,12 @@ The shape is `src/lib/discovery/content-model.ts`. Pages read it with
 `getDiscovery` from `@/lib/discovery`, which validates it against that
 schema, and never see Wagtail's format.
 
+Every Journey Builder journey a life event links to
+(`https://journey.<env>.services.gov.ie/journey/<id>`) is an LEA journey:
+its completed and cancelled applications read Approved and Rejected instead
+of Completed and Cancelled. Linking or unlinking a journey in the CMS changes
+this at the next build.
+
 ## Layout
 
 - `fetch.ts`: entry point. Runs under Node's type stripping, so imports are

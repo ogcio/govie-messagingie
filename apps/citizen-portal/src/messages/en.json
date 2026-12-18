@@ -89,7 +89,9 @@
       "submitted": "Submitted",
       "processing": "Processing",
       "completed": "Completed",
-      "cancelled": "Cancelled"
+      "cancelled": "Cancelled",
+      "approved": "Approved",
+      "rejected": "Rejected"
     },
     "detail": {
       "loading": "Loading application",
@@ -329,6 +331,7 @@
         "applications": "Applications",
         "close": "Close"
       },
+      "greeting": "Hi",
       "greetingPrefix": "Hi,",
       "profile": "Profile",
       "sideNav": "Main",
@@ -369,6 +372,11 @@
     "linkedAccounts": {
       "title": "Linked accounts",
       "notice": "Your consent preference will automatically apply to <bold>{count}</bold> linked account(s). Any changes you make will affect all your associated accounts."
+    },
+    "linkedAccount": {
+      "title": "Sign in with your main MyGovID account",
+      "message": "You are signed in with an account that is linked to your main MyGovID account. Your choice about electronic messages is made on your main account and applies to all your linked accounts. Sign out, then sign in with your main MyGovID account to continue.",
+      "signOut": "Sign out"
     },
     "actions": {
       "update": {

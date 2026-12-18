@@ -69,6 +69,11 @@ export const InboxListSearchField = memo(function InboxListSearchField({
    * URL clear back to the stale search param from the initial RSC payload
    * (AB#40679). Update the address bar via `history.replaceState` only;
    * `useUrlSearchParams()` subscribers stay in sync via the history patch.
+   *
+   * Pass an empty state. Next treats a state that already carries its own
+   * marker as an internal write and does not adopt the URL, then its next
+   * history write puts the previous URL back. A reload in that window lands
+   * without the search.
    */
   const pushQuery = useCallback(
     (params: URLSearchParams) => {
@@ -76,7 +81,7 @@ export const InboxListSearchField = memo(function InboxListSearchField({
       const url = qs ? `${pathname}?${qs}` : pathname
 
       if (typeof window !== "undefined") {
-        window.history.replaceState(window.history.state, "", url)
+        window.history.replaceState(null, "", url)
         return
       }
 

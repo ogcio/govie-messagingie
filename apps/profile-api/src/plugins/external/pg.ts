@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import pg from "@fastify/postgres";
+import { MAX_CONNECTION_LIFETIME_SECONDS } from "@ogcio/db-core";
 import type { FastifyInstance } from "fastify";
 import type { PoolConfig } from "pg";
 
@@ -11,6 +12,7 @@ export const autoConfig = (fastify: FastifyInstance): PoolConfig => {
     return {
       connectionString: process.env.DATABASE_TEST_URL,
       connectionTimeoutMillis,
+      maxLifetimeSeconds: MAX_CONNECTION_LIFETIME_SECONDS,
     };
   }
 
@@ -36,6 +38,7 @@ export const autoConfig = (fastify: FastifyInstance): PoolConfig => {
     database: fastify.config.POSTGRES_DATABASE,
     ssl: sslConfig,
     connectionTimeoutMillis,
+    maxLifetimeSeconds: MAX_CONNECTION_LIFETIME_SECONDS,
   };
 };
 

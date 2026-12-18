@@ -1,10 +1,12 @@
 import { readFileSync } from "node:fs"
 import { join } from "node:path"
 import {
+  type ContentBlock,
   type DiscoveryContent,
   discoveryContentSchema,
   discoveryLocaleSchema,
   type LifeEvent,
+  type RichTextNode,
   type Service,
   type ServiceDetail,
   STATIC_CONTENT_FILES,
@@ -59,6 +61,44 @@ export function getDashboardLifeEvents(
       ]
     })
     .slice(0, limit)
+}
+
+// A Journey Builder journey link, on any environment's host.
+const JOURNEY_LINK =
+  /^https:\/\/journey(?:\.[a-z0-9-]+)?\.services\.gov\.ie\/journey\/([^/?#]+)(?:[/?#]|$)/i
+
+function richTextHrefs(nodes: RichTextNode[]): string[] {
+  return nodes.flatMap((node) => {
+    if (node.type === "link")
+      return [node.href, ...richTextHrefs(node.children)]
+    return "children" in node ? richTextHrefs(node.children) : []
+  })
+}
+
+function blockHrefs(blocks: ContentBlock[]): string[] {
+  return blocks.flatMap((block) => {
+    if (block.type === "richText") return richTextHrefs(block.nodes)
+    if (block.type === "buttonLinks") return block.links.map((l) => l.href)
+    return []
+  })
+}
+
+// The IDs of the journeys life events link to: their Applications read
+// Approved or Rejected instead of Completed or Cancelled.
+export function getLeaJourneyIds(discovery: DiscoveryContent): string[] {
+  const hrefs = discovery.lifeEvents.flatMap((lifeEvent) => [
+    ...blockHrefs(lifeEvent.body),
+    ...lifeEvent.services.flatMap((service) => [
+      service.link.href,
+      ...blockHrefs(service.detail?.body ?? []),
+    ]),
+    ...lifeEvent.guidance.map((link) => link.href),
+  ])
+  const ids = hrefs.flatMap((href) => {
+    const id = JOURNEY_LINK.exec(href)?.[1]
+    return id ? [id.toLowerCase()] : []
+  })
+  return [...new Set(ids)]
 }
 
 export function getLifeEvent(

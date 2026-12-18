@@ -133,6 +133,10 @@ _Avoid_: confidential/public (API values), Secured/Non-secured, Message type, hi
 The email sent instead of a **Secure** message's content: it names the sending organisation and links to the secure messages page, without attachments.
 _Avoid_: smart link
 
+**Link landing**:
+The **Recipient** following a **Secure notification**'s link and seeing their message after sign-in. Every arrival counts; arrivals that end in account linking, or by anyone else, do not.
+_Avoid_: click, click-through (a click alone, e.g. by a link scanner, is not a landing)
+
 **Attachment**:
 A file sent with a message, at most three per message; the upload service stores it, scans it for viruses and shares it with the **Recipient**.
 _Avoid_: upload, file (for the message's attachment)
@@ -191,6 +195,24 @@ _Avoid_: tag
 **Deleted message**:
 A message the citizen deleted: hidden from the **Inbox** and listed under Deleted.
 _Avoid_: "deleted folder" (it is not a **Folder**)
+
+### Applications
+
+**Life Events Accelerator (LEA)**:
+The Citizen Portal experience built around life events: the new dashboard and the citizen's **Applications**.
+_Avoid_: Life Events App, "LEA" for a single journey
+
+**Application**:
+A **Citizen**'s run of a Journey Builder journey, as the Citizen Portal shows it.
+_Avoid_: submission (in user-facing text), journey run
+
+**Application status**:
+The citizen-facing label for where an **Application** stands: Draft, Submitted, Processing, or a decision (Approved, Rejected) for an **LEA journey**.
+_Avoid_: run status (Journey Builder's own value), state
+
+**LEA journey**:
+A Journey Builder journey that a **Life event** links to. Its completed run reads Approved and its cancelled run reads Rejected; other journeys keep Completed and Cancelled, with no outcome implied.
+_Avoid_: "LEA application" for every **Application**
 
 ### Templates
 
@@ -297,6 +319,16 @@ _Avoid_: reading "conflict" as a textual git merge collision — any wiki edit a
 **Wiki pull**:
 The local command (`pnpm wiki:pull`) that overwrites `docs/wiki/` with the current wiki subtree so plain `git diff` shows what changed; used for the initial import and for resolving a **Sync conflict**.
 
+### Sign-out
+
+**Global signout**:
+Signing a person out of every app from one place.
+_Avoid_: logout, log off, SSO logout
+
+**Application signout**:
+One app clearing its own session during a **Global signout**.
+_Avoid_: local logout, single logout
+
 ### Features
 
 **Feature area**:
@@ -338,6 +370,7 @@ _Avoid_: bundling with **Account Deletion** as one "Account Export/Deletion" fea
 - Every message is in the recipient's **Inbox**; **Email** carries a **Non-secure** message's content, or a **Secure notification** for a **Secure** one
 - A **Profile import** creates **Interim profiles**; **Account linking** attaches one to a **Primary profile** when its **PPSN** signs in
 - A **Service user** is a **Citizen** as one **Organisation** sees them
+- A **Global signout** is made of one **Application signout** per app
 - A signal must be **Emitted** before it can be **Observed**
 - A **Coverage gap** exists per feature area per **Metric source**
 - **DB event_log** can backfill **OTel/Grafana** series (see `apps/messaging-api/src/scripts/metrics-backfill`)
@@ -363,5 +396,7 @@ _Avoid_: bundling with **Account Deletion** as one "Account Export/Deletion" fea
 - "Matamo" appears in planning docs — resolved: the product is **Matomo**.
 - "Account Export/Deletion" was treated as one feature — resolved: **Data Export** (citizen self-service, profile repo) and **Account Deletion** (operator via **Support Console**) are distinct rows in the coverage map.
 - "Delivered" meant the message reached the Inbox, its email was sent, or no email was needed — resolved: **Inbox delivery** is the first; the email's outcome is separate.
+- The citizen UI says "application", the code says "submission", and Journey Builder says "run" — resolved: **Application**.
+- "Completed" read as a good outcome for every journey — resolved: only an **LEA journey** shows a decision (Approved, Rejected); other journeys keep Completed and Cancelled.
 - `messageTemplateId` in a message's journey metadata reads as the id of a MessagingIE **Message template** — resolved: it names the **External template**, the journey's own.
 - The o11y contracts' `message_type` label reads as a channel (email or Inbox) — resolved: every counted message was emailed; `secure_message` marks a **Secure** message, whose email is the **Secure notification**, and `email` a **Non-secure** one.

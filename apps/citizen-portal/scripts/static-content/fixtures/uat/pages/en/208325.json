@@ -4,7 +4,7 @@
     "type": "life_events.LifeEventPage",
     "locale": "en",
     "alias_of": null,
-    "detail_url": "https://api.integration.uat.beta.gov.ie/v2/pages/208325/",
+    "detail_url": "https://govie-api-information-mediator-uat.apps.non-prod-02.3zuw.p1.openshiftapps.com/v2/pages/208325/",
     "html_url": "https://www.uat.beta.gov.ie/en/life-events/accessing-social-housing/",
     "slug": "accessing-social-housing",
     "show_in_menus": true,
@@ -15,7 +15,7 @@
       "id": 207788,
       "meta": {
         "type": "life_events.LifeEventsLandingPage",
-        "detail_url": "https://api.integration.uat.beta.gov.ie/v2/pages/207788/",
+        "detail_url": "https://govie-api-information-mediator-uat.apps.non-prod-02.3zuw.p1.openshiftapps.com/v2/pages/207788/",
         "html_url": null
       },
       "title": "Life Events"
@@ -23,7 +23,7 @@
   },
   "title": "Accessing social housing",
   "highlighted": false,
-  "category": "Home & Housing",
+  "category": null,
   "body": [
     {
       "type": "paragraph",
@@ -39,6 +39,20 @@
       "type": "paragraph",
       "value": "<p data-block-key=\"r1l2e\">Before applying, you need to meet the basic requirements for social housing support in Ireland. Some of the common eligibility criteria are:</p><ul><li data-block-key=\"3mj4a\">you must have a legal right to reside in Ireland long-term (not just temporary or short-term stay)</li><li data-block-key=\"cjj3e\">your net household income must be below certain thresholds. These thresholds differ by household size and by local authority</li><li data-block-key=\"b0il\">you must demonstrate housing need and that you do not have suitable alternative accommodation</li><li data-block-key=\"3qhdp\">you must be aged 18 or over (or have someone apply on your behalf)</li><li data-block-key=\"bmkmh\">you can only apply to one local authority at a time (the one in the area where you want to live)</li><li data-block-key=\"4pblo\">if the area you want to live in is different from where you currently live, you may need to show a local connection (through family, work, education, medical reasons and so on)</li></ul>",
       "id": "532f138c-810a-4881-ae82-5993fb17b688"
+    },
+    {
+      "type": "button_link",
+      "value": [
+        {
+          "type": "external_link",
+          "value": {
+            "link_url": "https://www.uat.beta.gov.ie/en/life-events/accessing-social-housing/",
+            "link_text": "Check if you Qualify"
+          },
+          "id": "b6842cf2-be45-49ec-82b7-156e6f1ee8b9"
+        }
+      ],
+      "id": "7f193b0c-a040-485c-9103-ea42e8d3ae0d"
     },
     {
       "type": "heading",

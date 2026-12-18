@@ -6,6 +6,10 @@ import type {
   GetProfileResponse,
 } from "../users/profile-sdk-wrapper.js";
 
+// Link landing marker; the value is the o11y contract's channel
+const LANDING_PARAM = "landing";
+const SECURE_MESSAGE_LANDING = "secure_message";
+
 /**
  * Appends Matomo campaign attribution to the citizen-facing message link so
  * email-referred portal visits are measurable (AB: usage instrumentation).
@@ -21,6 +25,19 @@ export function appendCampaignParams(
     parsed.searchParams.set("mtm_campaign", "message-notification");
     parsed.searchParams.set("mtm_source", "email");
     parsed.searchParams.set("mtm_keyword", organisationId);
+    return parsed.toString();
+  } catch {
+    return url;
+  }
+}
+
+// Marks the link so the portal counts a Link landing when the Recipient
+// follows it, e.g. ".../secure-messages?id=1&landing=secure_message".
+// Never throws, as for the campaign params.
+function appendLandingMarker(url: string): string {
+  try {
+    const parsed = new URL(url);
+    parsed.searchParams.set(LANDING_PARAM, SECURE_MESSAGE_LANDING);
     return parsed.toString();
   } catch {
     return url;
@@ -80,12 +97,14 @@ function getSecureFields({
     );
   }
 
-  const seeMessageUrl = appendCampaignParams(
-    process.env.MESSAGING_SECURE_MESSAGE_URL.replace(
-      "{{language}}",
-      profile.preferredLanguage,
-    ).replace("{{messageId}}", messageToDeliver.id),
-    organisation.id,
+  const seeMessageUrl = appendLandingMarker(
+    appendCampaignParams(
+      process.env.MESSAGING_SECURE_MESSAGE_URL.replace(
+        "{{language}}",
+        profile.preferredLanguage,
+      ).replace("{{messageId}}", messageToDeliver.id),
+      organisation.id,
+    ),
   );
 
   const enOrganizationName = organisation.translations.en.name;

@@ -31,7 +31,7 @@ export const MOCK_FIXTURES_DIR = resolve(
 export const MOCK_INDEX_PAGE_ID = 1000
 
 // TODO: remove with fixtures/uat once UAT is flagged as stable. Until then
-// mock mode serves these responses, recorded from UAT on 2026-10-16.
+// mock mode serves these responses, recorded from UAT on 2026-11-25.
 export const UAT_FIXTURES_DIR = resolve(
   APP_DIR,
   "scripts/static-content/fixtures/uat",

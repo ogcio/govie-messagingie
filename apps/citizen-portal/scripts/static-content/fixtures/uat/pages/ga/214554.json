@@ -1,0 +1,64 @@
+{
+  "id": 214554,
+  "meta": {
+    "type": "life_events.LifeEventPage",
+    "locale": "ga",
+    "alias_of": {
+      "id": 214553,
+      "meta": {
+        "type": "life_events.LifeEventPage",
+        "detail_url": "https://govie-api-information-mediator-uat.apps.non-prod-02.3zuw.p1.openshiftapps.com/v2/pages/214553/",
+        "html_url": null
+      },
+      "title": "Order a death certificate"
+    },
+    "detail_url": "https://govie-api-information-mediator-uat.apps.non-prod-02.3zuw.p1.openshiftapps.com/v2/pages/214554/",
+    "html_url": "https://www.uat.beta.gov.ie/ga/life-events/order-a-death-certificate/",
+    "slug": "order-a-death-certificate",
+    "show_in_menus": true,
+    "seo_title": "",
+    "search_description": "",
+    "first_published_at": "2026-11-23T14:48:00Z",
+    "parent": {
+      "id": 207789,
+      "meta": {
+        "type": "life_events.LifeEventsLandingPage",
+        "detail_url": "https://govie-api-information-mediator-uat.apps.non-prod-02.3zuw.p1.openshiftapps.com/v2/pages/207789/",
+        "html_url": null
+      },
+      "title": "Life Events GA"
+    }
+  },
+  "title": "Order a death certificate",
+  "highlighted": false,
+  "category": null,
+  "body": [
+    {
+      "type": "paragraph",
+      "value": "<p data-block-key=\"avcym\">Use this service to order a certified copy of a death certificate. You may need one to deal with the estate, bank accounts, pensions or insurance of the person who died.</p><h3 data-block-key=\"7cf3c\">Getting ready to apply</h3><p data-block-key=\"74h5a\">Before you start, you will need:</p><ul><li data-block-key=\"6835d\">a verified MyGovID account</li><li data-block-key=\"1s7hf\">the PPSN of the person who died</li><li data-block-key=\"cu5qd\">a debit or credit card - the fee is €20 for each certified copy</li></ul><p data-block-key=\"9rn13\">The certificate is issued as a secure PDF to your Messaging Inbox, usually within 5 working days. Paper copies by post are not available through this service.</p>",
+      "id": "65673b27-0239-4b9f-8971-753d6be24bc3"
+    },
+    {
+      "type": "button_link",
+      "value": [
+        {
+          "type": "external_link",
+          "value": {
+            "link_url": "https://journey.uat.services.gov.ie/journey/0a1e7dc1-e37c-471e-ab9d-48580681712d",
+            "link_text": "Start application"
+          },
+          "id": "656fa1a1-0a61-45b8-b1e5-d151644d4921"
+        }
+      ],
+      "id": "b034692c-83d0-4b42-af01-e22c807cf6d4"
+    },
+    {
+      "type": "paragraph",
+      "value": "<h3 data-block-key=\"avcym\">How long it takes</h3><p data-block-key=\"e1lf0\">This application takes approximately 5 minutes to cpmplete.</p><h3 data-block-key=\"e3qlc\">When you can apply</h3><p data-block-key=\"7ucoj\">Any time after the death is registered. A death is usually registered within 3 months.</p><h3 data-block-key=\"98gnt\">What happens next</h3><p data-block-key=\"a2nkt\">You'll get a message when we received your request, and another while it's being processed.</p><h3 data-block-key=\"8k9ob\">Order in person or by post</h3><p data-block-key=\"dlbtq\">You can also order a certificate at any civil registration service, or by post from the General Register Office. Bring photo ID and the details of the death, such as the full name of the person who died and the date and place of death. The same €20 fee applies.</p><p data-block-key=\"f74bp\"><a href=\"https://www2.hse.ie/services/civil-registration-services/\">Find a civil registration service</a></p>",
+      "id": "2003c1d1-efd9-4d1b-b86e-da7217db1391"
+    }
+  ],
+  "services": [],
+  "guidance": [],
+  "_translation_of": 214553
+}

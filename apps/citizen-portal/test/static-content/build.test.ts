@@ -149,6 +149,41 @@ describe("buildDiscoveryContent on the mock fixtures", () => {
     expect(schoolStart(content, "en").title).toBe("Child starting school")
   })
 
+  it("skips a life event in no category, with a warning, and a guidance link to it leaves the app", async () => {
+    const { content, issues } = await build((fixtures) => {
+      page(fixtures, LIST).categories[1].value.life_events = [
+        { id: LIFE_EVENT },
+      ]
+    })
+
+    expect(issues.errors).toEqual([])
+    expect(
+      issues.warnings.filter((w) => w.rule === "life-event-uncategorised"),
+    ).toEqual([
+      {
+        document:
+          'en:1105 LifeEventPage "transition-from-secondary-to-tertiary-education"',
+        path: "",
+        rule: "life-event-uncategorised",
+        message: "is in no category, so it is left out",
+      },
+    ])
+    for (const locale of ["en", "ga"] as const) {
+      expect(content?.[locale].lifeEvents.map((le) => le.id)).not.toContain(
+        1105,
+      )
+      expect(content?.[locale].categories[1].lifeEventSlugs).toEqual([
+        "child-starting-school",
+      ])
+      const url = `https://www.gov.ie/${locale}/life-events/transition-from-secondary-to-tertiary-education/`
+      expect(schoolStart(content, locale).guidance[1]).toEqual({
+        text: url,
+        href: url,
+        internal: false,
+      })
+    }
+  })
+
   it("maps services and guidance to links, in the app or out of it", async () => {
     const { content } = await build((fixtures) => {
       page(fixtures, GA_LIFE_EVENT).title = "Leanbh ag tosú ar scoil"
@@ -415,10 +450,12 @@ describe("buildDiscoveryContent failures", () => {
       },
     ],
     [
-      "a life event in no category",
-      "life-event-category-count",
+      "every category listing no life events",
+      "no-life-events",
       (fixtures) => {
-        page(fixtures, LIST).categories[1].value.life_events = []
+        for (const category of page(fixtures, LIST).categories) {
+          category.value.life_events = []
+        }
       },
     ],
     [
@@ -483,6 +520,44 @@ describe("buildDiscoveryContent failures", () => {
     const { content, issues } = await build(mutate)
     expect(content).toBeUndefined()
     expect(issues.errors.map((e) => e.rule)).toContain(rule)
+  })
+
+  it("leaves no life event out when the list page is invalid, and reports the list page", async () => {
+    const { content, issues } = await build((fixtures) => {
+      page(fixtures, LIST).categories = []
+    })
+
+    expect(content).toBeUndefined()
+    expect(
+      issues.warnings.filter((w) => w.rule === "life-event-uncategorised"),
+    ).toEqual([])
+    expect(issues.errors).toContainEqual(
+      expect.objectContaining({
+        document: expect.stringMatching(/^en:1000 /),
+        path: "categories",
+        rule: "schema",
+      }),
+    )
+  })
+
+  it("names the categories of a life event in more than one", async () => {
+    const { issues } = await build((fixtures) => {
+      page(fixtures, LIST).categories[0].value.life_events.push({
+        id: LIFE_EVENT,
+      })
+    })
+
+    expect(
+      issues.errors.filter((e) => e.rule === "life-event-category-count"),
+    ).toEqual([
+      {
+        document: 'en:1104 LifeEventPage "child-starting-school"',
+        path: "",
+        rule: "life-event-category-count",
+        message:
+          "is in 2 categories (Family & Children, Education & Learning); it must be in one",
+      },
+    ])
   })
 
   it("names the document and the JSON path of each error", async () => {

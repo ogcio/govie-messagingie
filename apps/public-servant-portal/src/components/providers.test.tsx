@@ -108,6 +108,34 @@ describe("providers", () => {
     )
   })
 
+  it("calls the portal proxies on the host that served the page", () => {
+    env.NEXT_PUBLIC_ANALYTICS_URL =
+      "https://messaging-admin.test/_next/analytics-api"
+    env.NEXT_PUBLIC_UNLEASH_URL =
+      "https://messaging-admin.test/_next/ff/api/frontend"
+    env.NEXT_PUBLIC_UNLEASH_CLIENT_KEY = "key"
+    vi.stubGlobal("location", {
+      ...window.location,
+      origin: "https://profile-admin.test",
+    })
+    render(
+      <AnalyticsProviderWrapper>
+        <FeatureFlagsProvider>content</FeatureFlagsProvider>
+      </AnalyticsProviderWrapper>,
+    )
+    vi.unstubAllGlobals()
+    expect(analyticsProvider).toHaveBeenCalledWith(
+      expect.objectContaining({
+        baseUrl: "https://profile-admin.test/_next/analytics-api",
+      }),
+    )
+    expect(flagProvider).toHaveBeenCalledWith(
+      expect.objectContaining({
+        url: "https://profile-admin.test/_next/ff/api/frontend",
+      }),
+    )
+  })
+
   it("uses a local feature context when Unleash is unconfigured", () => {
     render(
       <FeatureFlagsProvider>

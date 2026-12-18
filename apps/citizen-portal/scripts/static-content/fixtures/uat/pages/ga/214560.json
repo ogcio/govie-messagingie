@@ -1,0 +1,133 @@
+{
+  "id": 214560,
+  "meta": {
+    "type": "life_events.LifeEventPage",
+    "locale": "ga",
+    "alias_of": {
+      "id": 214559,
+      "meta": {
+        "type": "life_events.LifeEventPage",
+        "detail_url": "https://govie-api-information-mediator-uat.apps.non-prod-02.3zuw.p1.openshiftapps.com/v2/pages/214559/",
+        "html_url": null
+      },
+      "title": "Accessing social housing"
+    },
+    "detail_url": "https://govie-api-information-mediator-uat.apps.non-prod-02.3zuw.p1.openshiftapps.com/v2/pages/214560/",
+    "html_url": "https://www.uat.beta.gov.ie/ga/life-events/accessing-social-housing-demo/",
+    "slug": "accessing-social-housing-demo",
+    "show_in_menus": true,
+    "seo_title": "",
+    "search_description": "",
+    "first_published_at": "2026-11-23T15:19:00Z",
+    "parent": {
+      "id": 207789,
+      "meta": {
+        "type": "life_events.LifeEventsLandingPage",
+        "detail_url": "https://govie-api-information-mediator-uat.apps.non-prod-02.3zuw.p1.openshiftapps.com/v2/pages/207789/",
+        "html_url": null
+      },
+      "title": "Life Events GA"
+    }
+  },
+  "title": "Accessing social housing",
+  "highlighted": false,
+  "category": null,
+  "body": [
+    {
+      "type": "paragraph",
+      "value": "<p data-block-key=\"jmk6a\">Applying for social housing support, getting help with rent, and living in a local authority home.</p>",
+      "id": "408c5b34-67de-474c-ba05-b394945ce4e2"
+    }
+  ],
+  "services": [
+    {
+      "type": "service",
+      "value": {
+        "link": [
+          {
+            "type": "internal_link",
+            "value": {
+              "page": 214562,
+              "link_text": "Apply for social housing support",
+              "url": "https://www.uat.beta.gov.ie/ga/life-events/apply-for-social-housing-support/",
+              "api_url": "https://govie-api-information-mediator-uat.apps.non-prod-02.3zuw.p1.openshiftapps.com/v2/pages/214562/"
+            },
+            "id": "0693b4f4-71a8-4052-bb07-ce68443cf941"
+          }
+        ],
+        "description": "Apply to your local authority to be assessed for social housing support. It takes about 15 minutes and you can save a draft."
+      },
+      "id": "13e128b4-4709-40bf-a20f-918853acd149"
+    },
+    {
+      "type": "service",
+      "value": {
+        "link": [
+          {
+            "type": "external_link",
+            "value": {
+              "link_url": "https://www.gov.ie/en/department-of-housing-local-government-and-heritage/services/housing-assistance-payment/",
+              "link_text": "Apply for the Housing Assistance Payment (HAP)"
+            },
+            "id": "07aa236a-e16f-496d-b4d0-1614e594aaf3"
+          }
+        ],
+        "description": "Help with rent for a private tenancy once you qualify for social housing support."
+      },
+      "id": "350e4eef-ba0f-4da2-a252-699b22b217e1"
+    },
+    {
+      "type": "service",
+      "value": {
+        "link": [
+          {
+            "type": "external_link",
+            "value": {
+              "link_url": "https://citizenhub.dublincity.ie/service/Choice_Based_Lettings_Application",
+              "link_text": "Register for Choice Based Letting"
+            },
+            "id": "ab6f0a12-f7b5-4070-9867-0d8687ef2e06"
+          }
+        ],
+        "description": "Bid on homes as they become available in the areas you have chosen."
+      },
+      "id": "35b22fcf-8214-4bd1-be69-f0dea3bf6715"
+    },
+    {
+      "type": "service",
+      "value": {
+        "link": [
+          {
+            "type": "external_link",
+            "value": {
+              "link_url": "https://www.gov.ie/en/department-of-rural-and-community-development-and-the-gaeltacht/publications/local-authorities/",
+              "link_text": "Apply to transfer to another local authority home"
+            },
+            "id": "12eba9b1-42d2-4402-bb68-08d3bc9b4b1d"
+          }
+        ],
+        "description": "If you already rent from the local authority and your home no longer suits your household."
+      },
+      "id": "4134d532-3684-44e6-9fb0-e41c7fd77b09"
+    },
+    {
+      "type": "service",
+      "value": {
+        "link": [
+          {
+            "type": "external_link",
+            "value": {
+              "link_url": "https://www.gov.ie/en/department-of-rural-and-community-development-and-the-gaeltacht/publications/local-authorities/",
+              "link_text": "Report a repair to a local authority home"
+            },
+            "id": "94e7b777-54d7-4b38-b478-2a14fb4fbe8f"
+          }
+        ],
+        "description": "Request maintenance or repairs for a home you rent from your local authority."
+      },
+      "id": "940d3666-8680-4ce4-8379-4f397e625efc"
+    }
+  ],
+  "guidance": [],
+  "_translation_of": 214559
+}

@@ -184,6 +184,11 @@ export const messagesApi = {
     return `${GATEWAY_PREFIX}/api/v1/message-actions/${id}`
   },
 
+  /** Mutation path recording a Link landing on a message. */
+  landingPath(id: string): string {
+    return `${GATEWAY_PREFIX}/api/v1/message-actions/${id}/landings`
+  },
+
   /** Build the mark-as-read body for a message id. */
   markReadBody(id: string): MarkMessageReadBody {
     return { messageId: id, isSeen: true }

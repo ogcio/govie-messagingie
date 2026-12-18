@@ -110,7 +110,11 @@ export const lookupProfilesBulk = async (
     profileMap.set(email.toLowerCase(), { exists: false });
   }
 
+  // Rows are newest first: keep the first profile per email, as lookupProfile does.
   for (const row of result.rows) {
+    if (profileMap.get(row.email.toLowerCase())?.exists) {
+      continue;
+    }
     profileMap.set(row.email.toLowerCase(), {
       exists: true,
       profileId: row.profile_id,

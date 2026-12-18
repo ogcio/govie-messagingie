@@ -33,10 +33,10 @@ import { type Column, features } from "@/components/tables/table-features"
 import { useUrlSearchParams } from "@/hooks/use-url-search-params"
 import type { Submission } from "@/types"
 import { formatDate } from "@/util/datetime"
+import { ApplicationStatusTag } from "./application-status"
 import { pickLocalized } from "./localized"
 import { SUBMISSIONS_PAGE_SIZE_OPTIONS } from "./pagination-utils"
 import styles from "./submission-list-table.module.css"
-import { SubmissionStatusTag } from "./submission-status-tag"
 
 const SKELETON_BAR_WIDTHS: Record<string, string> = {
   title: "23.75rem",
@@ -109,7 +109,7 @@ export function SubmissionListTable({
         id: "status",
         accessorKey: "status",
         header: tTable("column.status"),
-        cell: ({ row }) => <SubmissionStatusTag status={row.original.status} />,
+        cell: ({ row }) => <ApplicationStatusTag submission={row.original} />,
       },
       {
         id: "date",
@@ -273,7 +273,7 @@ export function SubmissionListTable({
                   <span className={styles.idCell}>
                     {tTable("idLabel", { id: submission.id })}
                   </span>
-                  <SubmissionStatusTag status={submission.status} />
+                  <ApplicationStatusTag submission={submission} />
                 </div>
                 <Link
                   href={`${pathname}?id=${submission.id}`}

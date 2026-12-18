@@ -1,0 +1,55 @@
+{
+  "id": 214393,
+  "meta": {
+    "type": "life_events.LifeEventPage",
+    "locale": "en",
+    "alias_of": null,
+    "detail_url": "https://govie-api-information-mediator-uat.apps.non-prod-02.3zuw.p1.openshiftapps.com/v2/pages/214393/",
+    "html_url": "https://www.uat.beta.gov.ie/en/life-events/apply-for-a-school-place/",
+    "slug": "apply-for-a-school-place",
+    "show_in_menus": true,
+    "seo_title": "",
+    "search_description": "",
+    "first_published_at": "2026-11-19T16:49:00Z",
+    "parent": {
+      "id": 207788,
+      "meta": {
+        "type": "life_events.LifeEventsLandingPage",
+        "detail_url": "https://govie-api-information-mediator-uat.apps.non-prod-02.3zuw.p1.openshiftapps.com/v2/pages/207788/",
+        "html_url": null
+      },
+      "title": "Life Events"
+    }
+  },
+  "title": "Apply for a school place",
+  "highlighted": false,
+  "category": null,
+  "body": [
+    {
+      "type": "paragraph",
+      "value": "<p data-block-key=\"awk0a\">Use this service to apply for a post-primary school place for your child in one of the five pilot regions for the 2026/27 school year.</p><h3 data-block-key=\"clmie\">Getting ready to apply</h3><p data-block-key=\"5fnpc\">Before you start, you will need:</p><ul><li data-block-key=\"92ln\">your child's PPS number and date of birth</li><li data-block-key=\"9rorh\">your child's birth certificate (JPG, PDF, PNG or TIFF · max 10MB)</li><li data-block-key=\"ck3m1\">two proofs of address dated within the last 30 days (utility bills, bank statements)</li><li data-block-key=\"4t8bk\">if applying for a Special Class place: a professional diagnosis report and NCSE confirmation letter</li></ul>",
+      "id": "d55ee77c-9f5f-4170-bbfc-9097939ad660"
+    },
+    {
+      "type": "button_link",
+      "value": [
+        {
+          "type": "external_link",
+          "value": {
+            "link_url": "https://journey.uat.services.gov.ie/journey/72aedb34-b95a-4fd8-8e7d-2ad749e2a8e5",
+            "link_text": "Start application"
+          },
+          "id": "12af08a2-d579-4448-9c58-f7091bed9f5e"
+        }
+      ],
+      "id": "751383b1-852d-4a8f-b6e4-81b524cc1bb0"
+    },
+    {
+      "type": "paragraph",
+      "value": "<h3 data-block-key=\"awk0a\">How long it takes</h3><p data-block-key=\"8t2kk\">This application takes approximately 20–25 minutes to complete.</p><h3 data-block-key=\"f26d0\">Application window</h3><p data-block-key=\"59t2d\">Applications for the 2026/27 school year open 1 October and close 22 October 2026. Applications submitted after this date will not be accepted.</p><h3 data-block-key=\"19pf2\">What happens next</h3><ul><li data-block-key=\"6ch6g\">Round 1 offers will be issued on 12 November 2026</li><li data-block-key=\"6rq48\">Round 2 offers will be issued on 4 December 2026</li></ul><p data-block-key=\"6ogca\">You'll receive a message when a decision is available. Open it in your messages to read the decision securely.</p>",
+      "id": "29415b0e-5fa0-4f61-b5e7-3c65865764ed"
+    }
+  ],
+  "services": [],
+  "guidance": []
+}

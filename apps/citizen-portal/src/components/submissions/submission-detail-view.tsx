@@ -14,11 +14,11 @@ import { LANG_GA } from "@/const"
 import { ANALYTICS } from "@/const/analytics"
 import { useTrackView } from "@/hooks/use-track-view"
 import { formatDate } from "@/util/datetime"
+import { ApplicationStatusTag } from "./application-status"
 import { pickLocalized } from "./localized"
 import styles from "./submission-detail.module.css"
 import { SubmissionDetailToolbar } from "./submission-detail-toolbar"
 import { SubmissionRelatedMessages } from "./submission-related-messages"
-import { SubmissionStatusTag } from "./submission-status-tag"
 import { useSubmission } from "./use-submissions"
 
 /**
@@ -89,7 +89,7 @@ export function SubmissionDetailView({ id }: { id: string }) {
   const fields: { label: string; value: ReactNode }[] = [
     {
       label: t("applicationStatus"),
-      value: <SubmissionStatusTag status={submission.status} />,
+      value: <ApplicationStatusTag submission={submission} />,
     },
     {
       label: t("lastUpdate"),

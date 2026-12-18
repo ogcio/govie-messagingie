@@ -4,7 +4,7 @@
     "type": "life_events.LifeEventsLandingPage",
     "locale": "en",
     "alias_of": null,
-    "detail_url": "https://api.integration.uat.beta.gov.ie/v2/pages/207788/",
+    "detail_url": "https://govie-api-information-mediator-uat.apps.non-prod-02.3zuw.p1.openshiftapps.com/v2/pages/207788/",
     "html_url": "https://www.uat.beta.gov.ie/en/life-events/",
     "slug": "life-events",
     "show_in_menus": true,
@@ -15,7 +15,7 @@
       "id": 3,
       "meta": {
         "type": "home.HomePage",
-        "detail_url": "https://api.integration.uat.beta.gov.ie/v2/pages/3/",
+        "detail_url": "https://govie-api-information-mediator-uat.apps.non-prod-02.3zuw.p1.openshiftapps.com/v2/pages/3/",
         "html_url": null
       },
       "title": "gov.ie"
@@ -31,16 +31,16 @@
         "icon": "family_restroom",
         "life_events": [
           {
-            "id": 207792,
+            "id": 214303,
             "title": "Birth of a child",
-            "url": "https://www.uat.beta.gov.ie/en/life-events/birth-of-a-child/",
-            "api_url": "https://api.integration.uat.beta.gov.ie/v2/pages/207792/"
+            "url": "https://www.uat.beta.gov.ie/en/life-events/birth-of-a-child-demo/",
+            "api_url": "https://govie-api-information-mediator-uat.apps.non-prod-02.3zuw.p1.openshiftapps.com/v2/pages/214303/"
           },
           {
             "id": 208315,
             "title": "Child adoption",
             "url": "https://www.uat.beta.gov.ie/en/life-events/child-adoption/",
-            "api_url": "https://api.integration.uat.beta.gov.ie/v2/pages/208315/"
+            "api_url": "https://govie-api-information-mediator-uat.apps.non-prod-02.3zuw.p1.openshiftapps.com/v2/pages/208315/"
           }
         ]
       },
@@ -53,16 +53,16 @@
         "icon": "school",
         "life_events": [
           {
-            "id": 208319,
+            "id": 214301,
             "title": "Child starting school",
-            "url": "https://www.uat.beta.gov.ie/en/life-events/child-starting-school/",
-            "api_url": "https://api.integration.uat.beta.gov.ie/v2/pages/208319/"
+            "url": "https://www.uat.beta.gov.ie/en/life-events/child-starting-school-demo/",
+            "api_url": "https://govie-api-information-mediator-uat.apps.non-prod-02.3zuw.p1.openshiftapps.com/v2/pages/214301/"
           },
           {
             "id": 208321,
             "title": "Moving into further or higher education",
             "url": "https://www.uat.beta.gov.ie/en/life-events/moving-into-further-or-higher-education/",
-            "api_url": "https://api.integration.uat.beta.gov.ie/v2/pages/208321/"
+            "api_url": "https://govie-api-information-mediator-uat.apps.non-prod-02.3zuw.p1.openshiftapps.com/v2/pages/208321/"
           }
         ]
       },
@@ -78,7 +78,7 @@
             "id": 208323,
             "title": "Learn to drive",
             "url": "https://www.uat.beta.gov.ie/en/life-events/learn-to-drive/",
-            "api_url": "https://api.integration.uat.beta.gov.ie/v2/pages/208323/"
+            "api_url": "https://govie-api-information-mediator-uat.apps.non-prod-02.3zuw.p1.openshiftapps.com/v2/pages/208323/"
           }
         ]
       },
@@ -91,22 +91,22 @@
         "icon": "home",
         "life_events": [
           {
-            "id": 208325,
+            "id": 214559,
             "title": "Accessing social housing",
-            "url": "https://www.uat.beta.gov.ie/en/life-events/accessing-social-housing/",
-            "api_url": "https://api.integration.uat.beta.gov.ie/v2/pages/208325/"
+            "url": "https://www.uat.beta.gov.ie/en/life-events/accessing-social-housing-demo/",
+            "api_url": "https://govie-api-information-mediator-uat.apps.non-prod-02.3zuw.p1.openshiftapps.com/v2/pages/214559/"
           },
           {
             "id": 210433,
             "title": "Buying a home",
             "url": "https://www.uat.beta.gov.ie/en/life-events/buying-a-home/",
-            "api_url": "https://api.integration.uat.beta.gov.ie/v2/pages/210433/"
+            "api_url": "https://govie-api-information-mediator-uat.apps.non-prod-02.3zuw.p1.openshiftapps.com/v2/pages/210433/"
           },
           {
             "id": 210431,
             "title": "Renting a home",
             "url": "https://www.uat.beta.gov.ie/en/life-events/renting-a-home/",
-            "api_url": "https://api.integration.uat.beta.gov.ie/v2/pages/210431/"
+            "api_url": "https://govie-api-information-mediator-uat.apps.non-prod-02.3zuw.p1.openshiftapps.com/v2/pages/210431/"
           }
         ]
       },
@@ -122,19 +122,19 @@
             "id": 208333,
             "title": "Starting work",
             "url": "https://www.uat.beta.gov.ie/en/life-events/starting-work/",
-            "api_url": "https://api.integration.uat.beta.gov.ie/v2/pages/208333/"
+            "api_url": "https://govie-api-information-mediator-uat.apps.non-prod-02.3zuw.p1.openshiftapps.com/v2/pages/208333/"
           },
           {
             "id": 208335,
             "title": "Losing a job",
             "url": "https://www.uat.beta.gov.ie/en/life-events/losing-a-job/",
-            "api_url": "https://api.integration.uat.beta.gov.ie/v2/pages/208335/"
+            "api_url": "https://govie-api-information-mediator-uat.apps.non-prod-02.3zuw.p1.openshiftapps.com/v2/pages/208335/"
           },
           {
             "id": 208337,
             "title": "Starting a business",
             "url": "https://www.uat.beta.gov.ie/en/life-events/starting-a-business/",
-            "api_url": "https://api.integration.uat.beta.gov.ie/v2/pages/208337/"
+            "api_url": "https://govie-api-information-mediator-uat.apps.non-prod-02.3zuw.p1.openshiftapps.com/v2/pages/208337/"
           }
         ]
       },
@@ -147,16 +147,16 @@
         "icon": "volunteer_activism",
         "life_events": [
           {
-            "id": 208339,
+            "id": 214555,
             "title": "Marriage",
-            "url": "https://www.uat.beta.gov.ie/en/life-events/marriage/",
-            "api_url": "https://api.integration.uat.beta.gov.ie/v2/pages/208339/"
+            "url": "https://www.uat.beta.gov.ie/en/life-events/marriage-demo/",
+            "api_url": "https://govie-api-information-mediator-uat.apps.non-prod-02.3zuw.p1.openshiftapps.com/v2/pages/214555/"
           },
           {
             "id": 208343,
             "title": "Legally ending a marriage, separation and divorce",
             "url": "https://www.uat.beta.gov.ie/en/life-events/legally-ending-a-marriage-separation-and-divorce/",
-            "api_url": "https://api.integration.uat.beta.gov.ie/v2/pages/208343/"
+            "api_url": "https://govie-api-information-mediator-uat.apps.non-prod-02.3zuw.p1.openshiftapps.com/v2/pages/208343/"
           }
         ]
       },
@@ -172,13 +172,13 @@
             "id": 208345,
             "title": "Developing a life-altering illness",
             "url": "https://www.uat.beta.gov.ie/en/life-events/developing-a-life-altering-illness/",
-            "api_url": "https://api.integration.uat.beta.gov.ie/v2/pages/208345/"
+            "api_url": "https://govie-api-information-mediator-uat.apps.non-prod-02.3zuw.p1.openshiftapps.com/v2/pages/208345/"
           },
           {
             "id": 208347,
             "title": "Becoming a carer",
             "url": "https://www.uat.beta.gov.ie/en/life-events/becoming-a-carer/",
-            "api_url": "https://api.integration.uat.beta.gov.ie/v2/pages/208347/"
+            "api_url": "https://govie-api-information-mediator-uat.apps.non-prod-02.3zuw.p1.openshiftapps.com/v2/pages/208347/"
           }
         ]
       },
@@ -194,7 +194,7 @@
             "id": 208349,
             "title": "Retirement",
             "url": "https://www.uat.beta.gov.ie/en/life-events/retirement/",
-            "api_url": "https://api.integration.uat.beta.gov.ie/v2/pages/208349/"
+            "api_url": "https://govie-api-information-mediator-uat.apps.non-prod-02.3zuw.p1.openshiftapps.com/v2/pages/208349/"
           }
         ]
       },
@@ -207,10 +207,10 @@
         "icon": "local_florist",
         "life_events": [
           {
-            "id": 208353,
-            "title": "Supporting the bereaved - Death of a loved one",
-            "url": "https://www.uat.beta.gov.ie/en/life-events/supporting-the-bereaved-death-of-a-loved-one/",
-            "api_url": "https://api.integration.uat.beta.gov.ie/v2/pages/208353/"
+            "id": 214551,
+            "title": "Death of a loved one",
+            "url": "https://www.uat.beta.gov.ie/en/life-events/death-of-a-loved-one/",
+            "api_url": "https://govie-api-information-mediator-uat.apps.non-prod-02.3zuw.p1.openshiftapps.com/v2/pages/214551/"
           }
         ]
       },

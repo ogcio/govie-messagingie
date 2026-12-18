@@ -7,12 +7,12 @@
       "id": 208321,
       "meta": {
         "type": "life_events.LifeEventPage",
-        "detail_url": "https://api.integration.uat.beta.gov.ie/v2/pages/208321/",
+        "detail_url": "https://govie-api-information-mediator-uat.apps.non-prod-02.3zuw.p1.openshiftapps.com/v2/pages/208321/",
         "html_url": null
       },
       "title": "Moving into further or higher education"
     },
-    "detail_url": "https://api.integration.uat.beta.gov.ie/v2/pages/208322/",
+    "detail_url": "https://govie-api-information-mediator-uat.apps.non-prod-02.3zuw.p1.openshiftapps.com/v2/pages/208322/",
     "html_url": "https://www.uat.beta.gov.ie/ga/life-events/transition-from-secondary-to-tertiary-education/",
     "slug": "transition-from-secondary-to-tertiary-education",
     "show_in_menus": true,
@@ -23,7 +23,7 @@
       "id": 207789,
       "meta": {
         "type": "life_events.LifeEventsLandingPage",
-        "detail_url": "https://api.integration.uat.beta.gov.ie/v2/pages/207789/",
+        "detail_url": "https://govie-api-information-mediator-uat.apps.non-prod-02.3zuw.p1.openshiftapps.com/v2/pages/207789/",
         "html_url": null
       },
       "title": "Life Events GA"

@@ -12,6 +12,7 @@ import fastifySwagger from "@fastify/swagger";
 import fastifySwaggerUi from "@fastify/swagger-ui";
 import type { TypeBoxTypeProvider } from "@fastify/type-provider-typebox";
 import fastifyUnderPressure from "@fastify/under-pressure";
+import { MAX_CONNECTION_LIFETIME_SECONDS } from "@ogcio/db-core";
 import { initializeErrorHandler } from "@ogcio/fastify-error-handler";
 import { initializeLoggingHooks } from "@ogcio/fastify-logging-wrapper";
 import fastify, { type FastifyServerOptions } from "fastify";
@@ -102,6 +103,7 @@ export async function build(opts?: FastifyServerOptions) {
     password: app.config.POSTGRES_PASSWORD as string,
     database: app.config.POSTGRES_DB_NAME as string,
     ssl: getSslConfig(needsSsl),
+    maxLifetimeSeconds: MAX_CONNECTION_LIFETIME_SECONDS,
   });
 
   app.register(import("@fastify/cookie"), {

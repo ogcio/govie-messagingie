@@ -49,6 +49,30 @@ test.describe("Admin Message Templates", () => {
     await deleteTemplate(authenticatedPage, updatedName)
   })
 
+  test("Use this template on an older template keeps it selected @regression", async () => {
+    const olderName = await createTemplate(authenticatedPage)
+    const newerName = await createTemplate(authenticatedPage)
+
+    try {
+      await authenticatedPage.goto(`${ADMIN_URL}/en/message-templates`)
+      await authenticatedPage
+        .getByRole("row")
+        .filter({ hasText: olderName })
+        .getByRole("link", { name: "Use this template" })
+        .click()
+      await expect(
+        authenticatedPage.getByRole("heading", { name: "Send a message" }),
+      ).toBeVisible()
+      await authenticatedPage.waitForLoadState("networkidle")
+      await expect(
+        authenticatedPage.getByRole("option", { selected: true }),
+      ).toContainText(olderName)
+    } finally {
+      await deleteTemplate(authenticatedPage, olderName)
+      await deleteTemplate(authenticatedPage, newerName)
+    }
+  })
+
   test("An admin can click use this template and be taken to the send a message page @regression", async () => {
     const templateName = await createTemplate(authenticatedPage)
 

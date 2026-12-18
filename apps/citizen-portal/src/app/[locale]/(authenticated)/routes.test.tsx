@@ -1,5 +1,6 @@
 import { render, screen } from "@testing-library/react"
 import { beforeEach, describe, expect, it, vi } from "vitest"
+import { ApplicationStatusTag } from "@/components/submissions/application-status"
 import AuthenticatedLayout from "./layout"
 import MessagesPage from "./messages/page"
 import MyDashboardPage from "./my-dashboard/page"
@@ -8,11 +9,17 @@ import MySubmissionsPage from "./my-submissions/page"
 import SecureMessagesPage from "./secure-messages/page"
 import WhatsNewPage from "./whats-new/page"
 
-const { flags, locationReplace, setRequestLocale } = vi.hoisted(() => ({
-  flags: { dashboard: true, lea: true },
-  locationReplace: vi.fn(),
-  setRequestLocale: vi.fn(),
-}))
+const { flags, locationReplace, setRequestLocale, discovery } = vi.hoisted(
+  () => ({
+    flags: { dashboard: true, lea: true },
+    locationReplace: vi.fn(),
+    setRequestLocale: vi.fn(),
+    discovery: {
+      getDiscovery: vi.fn(() => ({ lifeEvents: [] })),
+      getLeaJourneyIds: vi.fn((): string[] => []),
+    },
+  }),
+)
 
 vi.mock("react", async (importOriginal) => ({
   ...(await importOriginal<typeof import("react")>()),
@@ -21,6 +28,7 @@ vi.mock("react", async (importOriginal) => ({
 
 vi.mock("next-intl", () => ({
   useLocale: () => "en",
+  useTranslations: () => (key: string) => key,
 }))
 
 vi.mock("next-intl/server", () => ({
@@ -36,8 +44,9 @@ vi.mock("@/lib/feature-config", () => ({
 // The page reads discovery whenever LEA is on. CI has no generated
 // `.static-content`, and these tests only care about the route shell.
 vi.mock("@/lib/discovery", () => ({
-  getDiscovery: () => ({ lifeEvents: [] }),
+  getDiscovery: discovery.getDiscovery,
   getDashboardLifeEvents: () => [],
+  getLeaJourneyIds: discovery.getLeaJourneyIds,
 }))
 
 vi.mock("@/lib/zone-config", () => ({
@@ -90,6 +99,8 @@ describe("authenticated app routes", () => {
     flags.lea = true
     locationReplace.mockReset()
     setRequestLocale.mockClear()
+    discovery.getDiscovery.mockClear()
+    discovery.getLeaJourneyIds.mockReset().mockReturnValue([])
     Object.defineProperty(window, "location", {
       configurable: true,
       value: { replace: locationReplace },
@@ -106,6 +117,36 @@ describe("authenticated app routes", () => {
     expect(screen.getByTestId("client-shell")).toHaveTextContent(
       "Private content",
     )
+  })
+
+  it("reads an LEA journey's completed application as approved", () => {
+    discovery.getLeaJourneyIds.mockReturnValue(["lea-journey"])
+
+    render(
+      <AuthenticatedLayout>
+        <ApplicationStatusTag
+          submission={{ status: "completed", journeyId: "lea-journey" }}
+        />
+      </AuthenticatedLayout>,
+    )
+
+    expect(screen.getByText("approved")).toBeInTheDocument()
+  })
+
+  it("reads no life-event content and no LEA journeys when LEA is disabled", () => {
+    flags.lea = false
+    discovery.getLeaJourneyIds.mockReturnValue(["lea-journey"])
+
+    render(
+      <AuthenticatedLayout>
+        <ApplicationStatusTag
+          submission={{ status: "completed", journeyId: "lea-journey" }}
+        />
+      </AuthenticatedLayout>,
+    )
+
+    expect(discovery.getDiscovery).not.toHaveBeenCalled()
+    expect(screen.getByText("completed")).toBeInTheDocument()
   })
 
   it("passes the route locale to the messages view", () => {

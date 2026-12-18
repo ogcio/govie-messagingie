@@ -27,3 +27,23 @@ export const PutMessageActionReqSchema = {
 export type PutMessageActionParams = Static<
   typeof PutMessageActionReqSchema.params
 >;
+
+// A Link landing: no body, nothing returned
+const PostMessageLandingResponseSchema = Type.Null();
+export type PostMessageLandingResponse = Static<
+  typeof PostMessageLandingResponseSchema
+>;
+
+export const PostMessageLandingReqSchema = {
+  tags: ["Message actions"],
+  response: {
+    204: PostMessageLandingResponseSchema,
+    "4xx": HttpError,
+    "5xx": HttpError,
+  },
+  params: Type.Object({ messageId: Type.String({ format: "uuid" }) }),
+};
+
+export type PostMessageLandingParams = Static<
+  typeof PostMessageLandingReqSchema.params
+>;

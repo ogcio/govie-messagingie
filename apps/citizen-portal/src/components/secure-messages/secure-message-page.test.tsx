@@ -13,6 +13,8 @@ const mocks = vi.hoisted(() => ({
   fetchStates: [] as FetchState[],
   fetchCalls: [] as unknown[][],
   fetchIndex: 0,
+  recordLanding: vi.fn(),
+  mutationCalls: [] as unknown[][],
 }))
 
 vi.mock("next/navigation", () => ({
@@ -22,6 +24,10 @@ vi.mock("next/navigation", () => ({
 }))
 vi.mock("@ogcio/sag-client/react", () => ({
   useAuth: () => ({ user: { sub: "current-user-id" } }),
+  useGatewayMutation: (...args: unknown[]) => {
+    mocks.mutationCalls.push(args)
+    return { trigger: mocks.recordLanding }
+  },
   useGatewayFetch: (...args: unknown[]) => {
     mocks.fetchCalls.push(args)
     return (
@@ -68,6 +74,8 @@ describe("SecureMessagePage", () => {
     mocks.fetchStates = []
     mocks.fetchCalls = []
     mocks.fetchIndex = 0
+    mocks.recordLanding.mockReset().mockResolvedValue(null)
+    mocks.mutationCalls = []
   })
 
   it("shows an error without a message id", () => {
@@ -188,5 +196,98 @@ describe("SecureMessagePage", () => {
     expect(screen.getByRole("alert")).toHaveTextContent("service error")
     expect(mocks.fetchCalls[1]).toEqual([null, { actorType: "m2m" }])
     expect(mocks.replace).not.toHaveBeenCalled()
+  })
+
+  describe("Link landing", () => {
+    // Fetch states of a message the current user owns
+    const ownedMessage = (): FetchState[] => [
+      {
+        data: { recipientUserId: "current-user-id", subject: "Hello" },
+        isLoading: false,
+      },
+      idle(),
+      idle(),
+      idle(),
+    ]
+
+    it("records one landing before redirecting when the link is marked", async () => {
+      mocks.searchParams = new URLSearchParams(
+        "id=message-id&landing=secure_message",
+      )
+      mocks.fetchStates = ownedMessage()
+
+      render(<SecureMessagePage />)
+
+      await waitFor(() => {
+        expect(mocks.replace).toHaveBeenCalledWith("/en/messages?id=message-id")
+      })
+      expect(mocks.recordLanding).toHaveBeenCalledOnce()
+      expect(mocks.recordLanding.mock.invocationCallOrder[0]).toBeLessThan(
+        mocks.replace.mock.invocationCallOrder[0],
+      )
+      expect(mocks.mutationCalls.at(-1)).toEqual([
+        "/messaging/api/v1/message-actions/message-id/landings",
+        { method: "POST" },
+      ])
+    })
+
+    it("records no landing when the link is not marked", async () => {
+      mocks.fetchStates = ownedMessage()
+
+      render(<SecureMessagePage />)
+
+      await waitFor(() => {
+        expect(mocks.replace).toHaveBeenCalledWith("/en/messages?id=message-id")
+      })
+      expect(mocks.recordLanding).not.toHaveBeenCalled()
+    })
+
+    it("still redirects to the message when recording the landing fails", async () => {
+      mocks.recordLanding.mockRejectedValue(new Error("gateway down"))
+      mocks.searchParams = new URLSearchParams(
+        "id=message-id&landing=secure_message",
+      )
+      mocks.fetchStates = ownedMessage()
+
+      render(<SecureMessagePage />)
+
+      await waitFor(() => {
+        expect(mocks.replace).toHaveBeenCalledWith("/en/messages?id=message-id")
+      })
+    })
+
+    it.each([
+      [
+        "account linking",
+        [
+          { data: { recipientUserId: "linked-user-id" }, isLoading: false },
+          idle(),
+          { data: profile("linked-user-id"), isLoading: false },
+          { data: profile("current-profile-id"), isLoading: false },
+        ],
+      ],
+      [
+        "an already linked profile",
+        [
+          { error: { status: 404 }, isLoading: false },
+          { data: { recipientUserId: "linked-user-id" }, isLoading: false },
+          {
+            data: profile("linked-user-id", "different-primary-id"),
+            isLoading: false,
+          },
+          { data: profile("current-profile-id"), isLoading: false },
+        ],
+      ],
+      ["a gateway error", [{ error: { status: 500 }, isLoading: false }]],
+    ])("records no landing for %s", (_branch, fetchStates) => {
+      mocks.searchParams = new URLSearchParams(
+        "id=message-id&landing=secure_message",
+      )
+      mocks.fetchStates = fetchStates as FetchState[]
+
+      render(<SecureMessagePage />)
+
+      expect(mocks.recordLanding).not.toHaveBeenCalled()
+    })
   })
 })

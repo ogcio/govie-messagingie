@@ -17,3 +17,7 @@ params:query {
 auth:bearer {
   token: {{accessToken}}
 }
+
+assert {
+  res.status: eq 200
+}

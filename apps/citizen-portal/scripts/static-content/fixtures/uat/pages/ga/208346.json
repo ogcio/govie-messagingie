@@ -7,12 +7,12 @@
       "id": 208345,
       "meta": {
         "type": "life_events.LifeEventPage",
-        "detail_url": "https://api.integration.uat.beta.gov.ie/v2/pages/208345/",
+        "detail_url": "https://govie-api-information-mediator-uat.apps.non-prod-02.3zuw.p1.openshiftapps.com/v2/pages/208345/",
         "html_url": null
       },
       "title": "Developing a life-altering illness"
     },
-    "detail_url": "https://api.integration.uat.beta.gov.ie/v2/pages/208346/",
+    "detail_url": "https://govie-api-information-mediator-uat.apps.non-prod-02.3zuw.p1.openshiftapps.com/v2/pages/208346/",
     "html_url": "https://www.uat.beta.gov.ie/ga/life-events/developing-a-life-altering-illness/",
     "slug": "developing-a-life-altering-illness",
     "show_in_menus": true,
@@ -23,7 +23,7 @@
       "id": 207789,
       "meta": {
         "type": "life_events.LifeEventsLandingPage",
-        "detail_url": "https://api.integration.uat.beta.gov.ie/v2/pages/207789/",
+        "detail_url": "https://govie-api-information-mediator-uat.apps.non-prod-02.3zuw.p1.openshiftapps.com/v2/pages/207789/",
         "html_url": null
       },
       "title": "Life Events GA"

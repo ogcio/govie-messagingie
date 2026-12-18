@@ -5,6 +5,14 @@
   white-space: nowrap;
 }
 
+.greetingName {
+  display: inline-block;
+  max-width: min(35vw, 20rem);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  vertical-align: bottom;
+}
+
 .logout {
   padding: 0;
   border: 0;

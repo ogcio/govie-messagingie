@@ -23,6 +23,13 @@ function readFilesLocation(): string {
   return template.slice(start, end)
 }
 
+describe("nginx server content security policy", () => {
+  it("allows the portal to contact the configured Forms origin", () => {
+    const template = readFileSync(TEMPLATE_PATH, "utf8")
+    expect(template).toMatch(/connect-src[^;"]*\$\{NEXT_PUBLIC_FORMS_URL\}/)
+  })
+})
+
 describe("nginx /_next/files/ headers", () => {
   it("sandboxes downloads with an enforced CSP", () => {
     expect(readFilesLocation()).toMatch(

@@ -1,5 +1,30 @@
 # Changelog
 
+## [0.1.13](https://github.com/ogcio/govie-services-messaging/compare/messaging-support-v0.1.12...messaging-support-v0.1.13) (2026-12-18)
+
+
+### Bug Fixes
+
+* move runtime image to node 26-alpine3.23 AB[#48915](https://github.com/ogcio/govie-services-messaging/issues/48915) ([#1255](https://github.com/ogcio/govie-services-messaging/issues/1255)) ([402fb3f](https://github.com/ogcio/govie-services-messaging/commit/402fb3fb7834e3897c33fb4e1f42483095f12e2f))
+
+## [0.1.12](https://github.com/ogcio/govie-services-messaging/compare/messaging-support-v0.1.11...messaging-support-v0.1.12) (2026-12-14)
+
+
+### Bug Fixes
+
+* **deps:** update all non-major dependencies ([#1191](https://github.com/ogcio/govie-services-messaging/issues/1191)) ([e0e8619](https://github.com/ogcio/govie-services-messaging/commit/e0e8619d5e23536288bb8deaa53355342e535743))
+* **deps:** update dependency @ogcio/o11y-sdk-node to v0.15.1 ([#1190](https://github.com/ogcio/govie-services-messaging/issues/1190)) ([055feae](https://github.com/ogcio/govie-services-messaging/commit/055feaea6f68c36554b39214a30a68d431a52d2f))
+* update all non-major dependencies ([#1216](https://github.com/ogcio/govie-services-messaging/issues/1216)) ([9e0826f](https://github.com/ogcio/govie-services-messaging/commit/9e0826f0fe55dd2358e1d845de6d26b8da898e64))
+* update all non-major dependencies ([#1232](https://github.com/ogcio/govie-services-messaging/issues/1232)) ([d74e02f](https://github.com/ogcio/govie-services-messaging/commit/d74e02f3136220e16ae73262522988882c8d54c5))
+* update all non-major dependencies ([#1241](https://github.com/ogcio/govie-services-messaging/issues/1241)) ([0d9dc12](https://github.com/ogcio/govie-services-messaging/commit/0d9dc129c3355eb1810afa453a15b7d700220668))
+* update dependency @ogcio/o11y-sdk-node to v0.15.2 ([#1215](https://github.com/ogcio/govie-services-messaging/issues/1215)) ([73843fe](https://github.com/ogcio/govie-services-messaging/commit/73843fec2be6cd08f767dac19ee885bcf802d68f))
+* update opentelemetry ([#1233](https://github.com/ogcio/govie-services-messaging/issues/1233)) ([d0cef06](https://github.com/ogcio/govie-services-messaging/commit/d0cef069afbe133f917dd80c745558e49bd0f0ce))
+
+
+### Miscellaneous Chores
+
+* **deps:** update dependency @testing-library/jest-dom to v8 ([#1192](https://github.com/ogcio/govie-services-messaging/issues/1192)) ([7d2e2b1](https://github.com/ogcio/govie-services-messaging/commit/7d2e2b1828adeafe880709e82cdaff8a83792eb7))
+
 ## [0.1.11](https://github.com/ogcio/govie-services-messaging/compare/messaging-support-v0.1.10...messaging-support-v0.1.11) (2026-11-17)
 
 

@@ -9,7 +9,8 @@ const state = vi.hoisted(() => ({
           title: { en: string }
           description: { en: string }
           organizationId: string
-          status: "completed"
+          journeyId: string
+          status: "completed" | "cancelled"
           createdAt: string
           updatedAt: string
           submittedAt?: string
@@ -54,15 +55,20 @@ vi.mock("@ogcio/design-system-react", () => ({
     children: React.ReactNode
   }) => <Tag className={className}>{children}</Tag>,
   Paragraph: ({ children }: { children: React.ReactNode }) => <p>{children}</p>,
+  TagTypeEnum: {
+    Default: "default",
+    Info: "info",
+    Warning: "warning",
+    Success: "success",
+    Error: "error",
+  },
+  Tag: ({ text, type }: { text: string; type: string }) => (
+    <span data-type={type}>{text}</span>
+  ),
 }))
 vi.mock("./submission-detail-toolbar", () => ({
   SubmissionDetailToolbar: ({ backHref }: { backHref: string }) => (
     <a href={backHref}>Back</a>
-  ),
-}))
-vi.mock("./submission-status-tag", () => ({
-  SubmissionStatusTag: ({ status }: { status: string }) => (
-    <span>{status}</span>
   ),
 }))
 vi.mock("./submission-related-messages", () => ({
@@ -78,6 +84,7 @@ vi.mock("./submission-related-messages", () => ({
 import messageStyles from "@/components/messages/message-detail.module.css"
 import pageTitleStyles from "@/components/page-title.module.css"
 import { fakeAnalytics } from "../../../test/utils/analytics"
+import { LeaJourneysProvider } from "./application-status"
 import { SubmissionDetailView } from "./submission-detail-view"
 
 describe("SubmissionDetailView", () => {
@@ -115,6 +122,7 @@ describe("SubmissionDetailView", () => {
     title: { en: "Apply for a school place" },
     description: { en: "Applied for a primary school place." },
     organizationId: "doe",
+    journeyId: "school-place-journey",
     status: "completed" as const,
     createdAt: "2026-04-10T09:00:00Z",
     updatedAt: "2026-04-18T09:00:00Z",
@@ -160,6 +168,31 @@ describe("SubmissionDetailView", () => {
       "17/04/2026",
       "38BB94E3",
     ])
+  })
+
+  it.each([
+    ["completed", "approved", "success"],
+    ["cancelled", "rejected", "error"],
+  ] as const)(
+    "shows an LEA journey's %s application as %s",
+    (status, label, type) => {
+      state.result.submission = { ...SUBMISSION, status }
+      render(
+        <LeaJourneysProvider journeyIds={[SUBMISSION.journeyId]}>
+          <SubmissionDetailView id='38BB94E3' />
+        </LeaJourneysProvider>,
+      )
+      expect(screen.getByText(label)).toHaveAttribute("data-type", type)
+    },
+  )
+
+  it("shows another journey's completed application as a neutral Completed", () => {
+    state.result.submission = SUBMISSION
+    render(<SubmissionDetailView id='38BB94E3' />)
+    expect(screen.getByText("completed")).toHaveAttribute(
+      "data-type",
+      "default",
+    )
   })
 
   it("omits the submitted date when the application has not been submitted", () => {

@@ -4,7 +4,11 @@ import {
   SOURCE_LOCALE,
   TRANSLATION_LOCALE,
 } from "../config.ts"
-import type { PageRef, WagtailClient } from "../wagtail/index.ts"
+import {
+  listPageSchema,
+  type PageRef,
+  type WagtailClient,
+} from "../wagtail/index.ts"
 import { mapWithConcurrency } from "./concurrency.ts"
 import { describePage, type IssueCollector } from "./issues.ts"
 
@@ -24,6 +28,42 @@ export async function discoverTree(
     SOURCE_LOCALE,
   )
   return { list, lifeEvents }
+}
+
+// A life event that no category lists isn't shown on the list page, so it
+// is left out before any of its own checks. With an invalid list page nothing
+// is left out, and validation reports the list page's errors. With no life
+// event left, the build fails, so the published content stays as it is.
+export function dropUncategorised(
+  tree: RawTree,
+  issues: IssueCollector,
+): RawTree {
+  const list = listPageSchema.safeParse(tree.list)
+  if (!list.success) return tree
+  const listed = new Set(
+    list.data.categories.flatMap((category) =>
+      category.value.life_events.map(({ id }) => id),
+    ),
+  )
+  const lifeEvents = tree.lifeEvents.filter((page) => {
+    if (listed.has(page.id)) return true
+    issues.warn({
+      document: describePage(page),
+      path: "",
+      rule: "life-event-uncategorised",
+      message: "is in no category, so it is left out",
+    })
+    return false
+  })
+  if (lifeEvents.length === 0) {
+    issues.error({
+      document: describePage(tree.list),
+      path: "categories",
+      rule: "no-life-events",
+      message: "no category lists a life event under the list page",
+    })
+  }
+  return { ...tree, lifeEvents }
 }
 
 export function allPages(tree: RawTree): PageRef[] {

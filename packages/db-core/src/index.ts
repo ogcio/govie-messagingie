@@ -69,3 +69,4 @@ export {
   runMigratorCli,
   stampBaseline,
 } from "./migrator.js";
+export { MAX_CONNECTION_LIFETIME_SECONDS } from "./pool-guard.js";

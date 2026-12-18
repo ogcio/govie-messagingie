@@ -16,6 +16,7 @@ import {
 } from "react"
 import { env } from "@/env/env.client"
 import { useFlagsReadyWithFallback } from "@/hooks/use-flags-ready-with-fallback"
+import { urlOnPageHost } from "@/util/url-on-page-host"
 
 /**
  * Unified feature-flags provider across all zones.
@@ -143,7 +144,7 @@ export function FeatureFlagsProvider({ children }: { children: ReactNode }) {
   }
 
   const config: IConfig = {
-    url: unleashUrl,
+    url: urlOnPageHost(unleashUrl),
     clientKey,
     appName: env.NEXT_PUBLIC_UNLEASH_APP_NAME,
     refreshInterval: 30,

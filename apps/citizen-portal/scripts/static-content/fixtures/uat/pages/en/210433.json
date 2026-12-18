@@ -4,7 +4,7 @@
     "type": "life_events.LifeEventPage",
     "locale": "en",
     "alias_of": null,
-    "detail_url": "https://api.integration.uat.beta.gov.ie/v2/pages/210433/",
+    "detail_url": "https://govie-api-information-mediator-uat.apps.non-prod-02.3zuw.p1.openshiftapps.com/v2/pages/210433/",
     "html_url": "https://www.uat.beta.gov.ie/en/life-events/buying-a-home/",
     "slug": "buying-a-home",
     "show_in_menus": true,
@@ -15,7 +15,7 @@
       "id": 207788,
       "meta": {
         "type": "life_events.LifeEventsLandingPage",
-        "detail_url": "https://api.integration.uat.beta.gov.ie/v2/pages/207788/",
+        "detail_url": "https://govie-api-information-mediator-uat.apps.non-prod-02.3zuw.p1.openshiftapps.com/v2/pages/207788/",
         "html_url": null
       },
       "title": "Life Events"

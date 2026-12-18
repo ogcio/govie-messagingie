@@ -244,3 +244,13 @@
     padding-right: var(--gieds-space-4);
   }
 }
+
+/*
+ * On phones the pull-up would slide the actions row under the header, so
+ * keep the row in the page's own top padding.
+ */
+@media (max-width: 766px) {
+  .detailOffset {
+    margin-top: 0;
+  }
+}

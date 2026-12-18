@@ -8,6 +8,7 @@ import {
 } from "@unleash/proxy-client-react"
 import { createContext, type ReactNode, useContext, useEffect } from "react"
 import { env } from "@/env/env.client"
+import { urlOnPageHost } from "@/util/url-on-page-host"
 
 type AvailableFeatureFlags = Record<string, never>
 
@@ -34,7 +35,8 @@ function FeatureFlagsBridge({ children }: { children: ReactNode }) {
 }
 
 export function FeatureFlagsProvider({ children }: { children: ReactNode }) {
-  const unleashUrl = env.NEXT_PUBLIC_UNLEASH_URL
+  const unleashUrl =
+    env.NEXT_PUBLIC_UNLEASH_URL && urlOnPageHost(env.NEXT_PUBLIC_UNLEASH_URL)
   const clientKey = env.NEXT_PUBLIC_UNLEASH_CLIENT_KEY
 
   if (!unleashUrl || !clientKey) {

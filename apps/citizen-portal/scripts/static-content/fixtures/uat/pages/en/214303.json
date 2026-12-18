@@ -1,0 +1,107 @@
+{
+  "id": 214303,
+  "meta": {
+    "type": "life_events.LifeEventPage",
+    "locale": "en",
+    "alias_of": null,
+    "detail_url": "https://govie-api-information-mediator-uat.apps.non-prod-02.3zuw.p1.openshiftapps.com/v2/pages/214303/",
+    "html_url": "https://www.uat.beta.gov.ie/en/life-events/birth-of-a-child-demo/",
+    "slug": "birth-of-a-child-demo",
+    "show_in_menus": true,
+    "seo_title": "",
+    "search_description": "",
+    "first_published_at": "2026-11-18T10:59:00Z",
+    "parent": {
+      "id": 207788,
+      "meta": {
+        "type": "life_events.LifeEventsLandingPage",
+        "detail_url": "https://govie-api-information-mediator-uat.apps.non-prod-02.3zuw.p1.openshiftapps.com/v2/pages/207788/",
+        "html_url": null
+      },
+      "title": "Life Events"
+    }
+  },
+  "title": "Birth of a child",
+  "highlighted": false,
+  "category": "Family & Children",
+  "body": [
+    {
+      "type": "paragraph",
+      "value": "<p data-block-key=\"7uns7\">Registering your baby's birth, getting their PPS number and birth certificate, and the payments and leave available to you. Most of these start in the first weeks after the birth.</p>",
+      "id": "d898d62c-556c-4d37-a738-e601df8ac4ea"
+    }
+  ],
+  "services": [
+    {
+      "type": "service",
+      "value": {
+        "link": [
+          {
+            "type": "external_link",
+            "value": {
+              "link_url": "https://www.gov.ie/en/department-of-social-protection/services/register-a-birth-in-ireland/",
+              "link_text": "Registering a birth"
+            },
+            "id": "81c8e025-c88e-44bd-b6be-ac7d4d8b1ace"
+          }
+        ],
+        "description": "Register the birth of a child within 3 months."
+      },
+      "id": "d1d982cf-ee92-4263-a909-f98602415cc4"
+    },
+    {
+      "type": "service",
+      "value": {
+        "link": [
+          {
+            "type": "internal_link",
+            "value": {
+              "page": 214305,
+              "link_text": "Order a birth certificate",
+              "url": "https://www.uat.beta.gov.ie/en/life-events/order-a-birth-certificate-demo/",
+              "api_url": "https://govie-api-information-mediator-uat.apps.non-prod-02.3zuw.p1.openshiftapps.com/v2/pages/214305/"
+            },
+            "id": "d51fbfa9-8afe-4cbb-8bb8-2d0ded019566"
+          }
+        ],
+        "description": "Order a certified copy of a birth certificate from the General Registrar Office. The fee is €20."
+      },
+      "id": "932b5b28-6ef0-4513-a40b-1bca8e2fdb1a"
+    },
+    {
+      "type": "service",
+      "value": {
+        "link": [
+          {
+            "type": "external_link",
+            "value": {
+              "link_url": "https://www.gov.ie/en/department-of-social-protection/services/child-benefit/",
+              "link_text": "Apply for Child Benefit"
+            },
+            "id": "9c7ff9b1-79d6-4d4f-bc75-fe122e90efc9"
+          }
+        ],
+        "description": "A monthly payment for each child under 16, or under 18 if in full-time education."
+      },
+      "id": "8487e2e9-0383-4011-acd2-12f2d8b31171"
+    },
+    {
+      "type": "service",
+      "value": {
+        "link": [
+          {
+            "type": "external_link",
+            "value": {
+              "link_url": "https://www.gov.ie/en/department-of-social-protection/services/maternity-benefit/",
+              "link_text": "Apply for Maternity Benefit"
+            },
+            "id": "11d4b3b9-5da8-4d17-862a-e27d275779a5"
+          }
+        ],
+        "description": "A payment for employed and self-employed mothers on maternity leave."
+      },
+      "id": "e66c3d56-7773-4677-94d1-ee4869863957"
+    }
+  ],
+  "guidance": []
+}

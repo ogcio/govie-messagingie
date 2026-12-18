@@ -89,7 +89,9 @@
       "submitted": "Curtha isteach",
       "processing": "Á phróiseáil",
       "completed": "Críochnaithe",
-      "cancelled": "Cealaithe"
+      "cancelled": "Cealaithe",
+      "approved": "Ceadaithe",
+      "rejected": "Diúltaithe"
     },
     "detail": {
       "loading": "Ag lódáil aighneachta",
@@ -329,6 +331,7 @@
         "applications": "Aighneachtaí",
         "close": "Dún"
       },
+      "greeting": "Dia dhuit",
       "greetingPrefix": "Dia dhuit,",
       "profile": "Próifíl",
       "sideNav": "Príomhroghchlár",
@@ -369,6 +372,11 @@
     "linkedAccounts": {
       "title": "Cuntais nasctha",
       "notice": "Cuirfear do rogha toilithe i bhfeidhm go huathoibríoch ar <bold>{count}</bold> cuntas/cuntais nasctha. Beidh tionchar ag aon athruithe a dhéanfaidh tú ar do chuntais ghaolmhara go léir."
+    },
+    "linkedAccount": {
+      "title": "Sínigh isteach le do phríomhchuntas MyGovID",
+      "message": "Tá tú sínithe isteach le cuntas atá nasctha le do phríomhchuntas MyGovID. Déantar do rogha maidir le teachtaireachtaí leictreonacha ar do phríomhchuntas agus cuirtear i bhfeidhm í ar do chuntais nasctha go léir. Sínigh amach, ansin sínigh isteach le do phríomhchuntas MyGovID chun leanúint ar aghaidh.",
+      "signOut": "Sínigh amach"
     },
     "actions": {
       "update": {

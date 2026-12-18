@@ -151,6 +151,25 @@ describe("Email Specific Provider", () => {
     expect(deletedRow.from_address).toMatch(/deleted-\d+-/);
   });
 
+  it("should return not found when deleting an already deleted provider", async () => {
+    const specificProvider = new EmailSpecificProvider(
+      pool,
+      "org-123",
+      getCryptographyService(),
+    );
+    const createdId = await specificProvider.create({
+      inputBody: getMockToCreate(),
+    });
+    await specificProvider.delete({ providerId: createdId });
+
+    await expect(
+      specificProvider.delete({ providerId: createdId }),
+    ).rejects.toMatchObject({
+      statusCode: 404,
+      message: "failed to find email provider",
+    });
+  });
+
   it("rewrites a legacy CBC password as GCM on update", async () => {
     const mockProvider = getMockToCreate();
     const specificProvider = new EmailSpecificProvider(

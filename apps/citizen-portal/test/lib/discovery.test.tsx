@@ -14,10 +14,12 @@ import {
 import styles from "@/components/discovery/discovery-views.module.css"
 import { LoadMaterialSymbols } from "@/components/load-material-symbols"
 import pageTitleStyles from "@/components/page-title.module.css"
-import type { ContentBlock } from "@/lib/discovery"
+import type { ContentBlock, DiscoveryContent, LifeEvent } from "@/lib/discovery"
 import {
+  DISCOVERY_CONTENT_SCHEMA_VERSION,
   getDashboardLifeEvents,
   getDiscovery,
+  getLeaJourneyIds,
   getLifeEvent,
   getServicePageParams,
   SERVICE_PAGE_PLACEHOLDER,
@@ -766,5 +768,151 @@ describe("discovery analytics", () => {
 
     fireEvent.click(screen.getByRole("link", { name: "Start application" }))
     expect(analytics.event.mock.calls).toEqual([journeyStarted])
+  })
+})
+
+const SCHOOL = "72aedb34-b95a-4fd8-8e7d-2ad749e2a8e5"
+const MARRIAGE = "c6ec9f96-903d-4610-b830-f66f9cb69602"
+const BEREAVEMENT = "0a1e7dc1-e37c-471e-ab9d-48580681712d"
+const BIRTH_CERT = "3ad76467-2979-4efd-bd80-93b0613c2bf0"
+
+const journeyLink = (id: string, env = "uat.") =>
+  `https://journey.${env}services.gov.ie/journey/${id}`
+
+const lifeEvent = (overrides: Partial<LifeEvent>): LifeEvent => ({
+  id: 1,
+  slug: "life-event",
+  title: "Life event",
+  body: [],
+  highlighted: false,
+  services: [],
+  guidance: [],
+  ...overrides,
+})
+
+const discovery = (lifeEvents: LifeEvent[]): DiscoveryContent => ({
+  schemaVersion: DISCOVERY_CONTENT_SCHEMA_VERSION,
+  locale: "en",
+  title: "Life events",
+  body: [],
+  categories: [],
+  lifeEvents,
+})
+
+describe("getLeaJourneyIds", () => {
+  it("collects every Journey Builder journey a life event links to", () => {
+    const content = discovery([
+      lifeEvent({
+        slug: "school",
+        services: [
+          {
+            link: {
+              text: "Apply for a school place",
+              href: journeyLink(SCHOOL),
+              internal: false,
+            },
+          },
+          {
+            link: {
+              text: "Read more",
+              href: "/discovery/school/more",
+              internal: true,
+            },
+            detail: {
+              slug: "more",
+              title: "More",
+              body: [
+                {
+                  type: "buttonLinks",
+                  links: [
+                    {
+                      text: "Order",
+                      href: journeyLink(BIRTH_CERT, ""),
+                      internal: false,
+                    },
+                  ],
+                },
+              ],
+            },
+          },
+        ],
+      }),
+      lifeEvent({
+        slug: "marriage",
+        body: [
+          {
+            type: "richText",
+            nodes: [
+              {
+                type: "paragraph",
+                children: [
+                  {
+                    type: "link",
+                    href: journeyLink(MARRIAGE),
+                    internal: false,
+                    children: [{ type: "text", value: "Give notice" }],
+                  },
+                ],
+              },
+            ],
+          },
+        ],
+      }),
+      lifeEvent({
+        slug: "bereaved",
+        guidance: [
+          {
+            text: "Register a death",
+            href: journeyLink(BEREAVEMENT, "dev."),
+            internal: false,
+          },
+          {
+            text: "Divorce guide",
+            href: "https://www.courts.ie/guides/divorce",
+            internal: false,
+          },
+          {
+            text: "Social housing form",
+            href: "https://forms.uat.services.gov.ie/en/68d2aeea4b6823719dfa81f6-form",
+            internal: false,
+          },
+        ],
+      }),
+      lifeEvent({ slug: "no-links" }),
+    ])
+
+    expect(getLeaJourneyIds(content).toSorted()).toEqual(
+      [SCHOOL, MARRIAGE, BEREAVEMENT, BIRTH_CERT].toSorted(),
+    )
+  })
+
+  it("lists a journey once when several life events link to it", () => {
+    const service = {
+      link: { text: "Apply", href: journeyLink(SCHOOL), internal: false },
+    }
+    const content = discovery([
+      lifeEvent({ slug: "a", services: [service] }),
+      lifeEvent({ slug: "b", services: [service] }),
+    ])
+    expect(getLeaJourneyIds(content)).toEqual([SCHOOL])
+  })
+
+  it("reads any journey ID shape and letter case from the link", () => {
+    const content = discovery([
+      lifeEvent({
+        guidance: [
+          {
+            text: "Apply",
+            href: "https://journey.services.gov.ie/journey/Passport-Renewal?step=1",
+            internal: false,
+          },
+        ],
+      }),
+    ])
+    expect(getLeaJourneyIds(content)).toEqual(["passport-renewal"])
+  })
+
+  it("finds no LEA journeys in content without life events", () => {
+    expect(getLeaJourneyIds(discovery([]))).toEqual([])
   })
 })

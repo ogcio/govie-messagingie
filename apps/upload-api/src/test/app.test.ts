@@ -46,4 +46,27 @@ describe("app", () => {
       /System is under pressure. Pressure type: type. Pressure value: value/,
     );
   });
+
+  it("retires database connections after 30 minutes", async () => {
+    vi.doMock("@fastify/autoload", () => ({
+      default: async () => {},
+    }));
+
+    vi.doMock("../utils/storeConfig.js", () => ({
+      seedConfig: () => Promise.resolve(),
+      CONFIG_TYPE,
+      SCHEDULER_TOKEN,
+    }));
+
+    vi.doMock("../utils/scheduleCleanupTask.js", () => ({
+      default: () => Promise.resolve(),
+    }));
+
+    const { build } = await import("../app.js");
+    const app = await build();
+
+    expect(app.pg.pool.options.maxLifetimeSeconds).toBe(1800);
+
+    await app.close();
+  });
 });

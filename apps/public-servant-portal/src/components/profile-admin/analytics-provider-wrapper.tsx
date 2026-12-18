@@ -3,13 +3,16 @@
 import { AnalyticsProvider } from "@ogcio/nextjs-analytics"
 import type { ReactNode } from "react"
 import { env } from "@/env/env.client"
+import { urlOnPageHost } from "@/util/url-on-page-host"
 
 export function AnalyticsProviderWrapper({
   children,
 }: {
   children: ReactNode
 }) {
-  const baseUrl = env.NEXT_PUBLIC_ANALYTICS_URL
+  const baseUrl =
+    env.NEXT_PUBLIC_ANALYTICS_URL &&
+    urlOnPageHost(env.NEXT_PUBLIC_ANALYTICS_URL)
 
   if (!baseUrl) {
     return <>{children}</>

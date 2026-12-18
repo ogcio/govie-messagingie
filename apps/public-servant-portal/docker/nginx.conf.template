@@ -275,7 +275,7 @@ http {
     }
 
     # Static assets not covered by _next/static (favicons, images, fonts, manifests)
-    location ~* \.(?:ico|gif|jpe?g|png|webp|avif|svg|woff2?|ttf|eot|otf|webmanifest|xml|txt)$ {
+    location ~* \.(?:ico|gif|jpe?g|png|webp|avif|svg|woff2?|ttf|eot|otf|webmanifest|xml)$ {
       otel_trace off;
       add_header Cache-Control "public, max-age=604800, stale-while-revalidate=86400" always;
       add_header X-Content-Type-Options "nosniff" always;

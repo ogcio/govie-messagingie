@@ -9,6 +9,7 @@ import fastifySwagger from "@fastify/swagger";
 import fastifySwaggerUi from "@fastify/swagger-ui";
 import type { TypeBoxTypeProvider } from "@fastify/type-provider-typebox";
 import fastifyUnderPressure from "@fastify/under-pressure";
+import { MAX_CONNECTION_LIFETIME_SECONDS } from "@ogcio/db-core";
 import { initializeErrorHandler } from "@ogcio/fastify-error-handler";
 import { initializeLoggingHooks } from "@ogcio/fastify-logging-wrapper";
 import fastify, { type FastifyServerOptions } from "fastify";
@@ -89,6 +90,7 @@ export async function build(opts?: FastifyServerOptions) {
     password: app.config.POSTGRES_PASSWORD,
     database: app.config.POSTGRES_DB_NAME,
     ssl: getSslConfig(app.config.POSTGRES_SSL),
+    maxLifetimeSeconds: MAX_CONNECTION_LIFETIME_SECONDS,
   });
 
   // Typed Kysely client (`app.db`), coexisting with `@fastify/postgres`

@@ -1,5 +1,5 @@
-import { expect, test } from "@playwright/test"
-import { ids, users } from "../fixtures"
+import { expect, type Locator, type Page, test } from "@playwright/test"
+import { ids, urls, users } from "../fixtures"
 import { createAuthenticatedPage } from "../helpers/user-auth.helper"
 import { isFoldersFeatureEnabled } from "../utils/folder-helper"
 
@@ -49,7 +49,7 @@ async function stubDetailApis(
     metadataStatus = 200,
   } = options
 
-  await page.route("**/messaging/api/v1/messages*", async (route, request) => {
+  await page.route("**/messaging/api/v1/messages**", async (route, request) => {
     const url = request.url()
     if (request.method() === "GET" && url.includes(message.id)) {
       await route.fulfill({
@@ -161,6 +161,72 @@ async function stubDetailApis(
       ),
     })
   })
+}
+
+/** Below the 767px mobile breakpoint, where the header shows the Menu button. */
+const NARROW_VIEWPORT = { width: 390, height: 844 }
+
+/**
+ * The message actions row at a narrow viewport: every control is visible with
+ * its label, nothing sits on top of it, the whole row sits below the header
+ * (and so clear of the Menu), and Back is on the left with the actions on the
+ * right of the same row.
+ */
+async function expectOneRowClearOfMenu(
+  page: Page,
+  back: Locator,
+  actions: Locator[],
+) {
+  const menu = page.getByRole("button", { name: "Menu" })
+  await expect(menu).toBeVisible()
+  const header = page.getByRole("banner")
+  const controls = [back, ...actions]
+  for (const control of controls) {
+    await expect(control).toBeVisible()
+    await expect(control).toContainText(/\S/)
+  }
+
+  // The icon font loads late and briefly widens the labels, so re-measure
+  // until the layout settles.
+  await expect(async () => {
+    const headerBox = await header.boundingBox()
+    const boxes = []
+    for (const control of controls) {
+      const box = await control.boundingBox()
+      expect(box).not.toBeNull()
+      boxes.push(box as NonNullable<typeof box>)
+
+      // The element at the control's centre is the control itself.
+      const topmost = await control.evaluate((el) => {
+        const r = el.getBoundingClientRect()
+        const hit = document.elementFromPoint(
+          r.left + r.width / 2,
+          r.top + r.height / 2,
+        )
+        return hit !== null && el.contains(hit)
+      })
+      expect(topmost).toBe(true)
+
+      // No part of the control sits inside the header band, Menu included.
+      expect(headerBox).not.toBeNull()
+      expect(box?.y).toBeGreaterThanOrEqual(
+        (headerBox?.y ?? 0) + (headerBox?.height ?? 0),
+      )
+    }
+
+    const [backBox, ...actionBoxes] = boxes
+    expect(backBox.x + backBox.width).toBeLessThanOrEqual(
+      NARROW_VIEWPORT.width / 2,
+    )
+    for (const box of actionBoxes) {
+      expect(box.x).toBeGreaterThanOrEqual(backBox.x + backBox.width)
+      expect(box.x + box.width).toBeLessThanOrEqual(NARROW_VIEWPORT.width)
+      // Same row: vertical centres line up.
+      expect(
+        Math.abs(box.y + box.height / 2 - (backBox.y + backBox.height / 2)),
+      ).toBeLessThanOrEqual(4)
+    }
+  }).toPass({ timeout: 10_000 })
 }
 
 test.describe("Message detail page @local", () => {
@@ -348,6 +414,88 @@ test.describe("Message detail page @local", () => {
     await page.close()
   })
 
+  test("narrow viewport: Back, Move and Delete share one row clear of the Menu", async ({
+    browser,
+  }) => {
+    const page = await createAuthenticatedPage(browser, users.peterParker.email)
+    await page.setViewportSize(NARROW_VIEWPORT)
+    await stubDetailApis(page, REGULAR_MESSAGE)
+
+    await page.goto(`/en/messages?id=${REGULAR_MESSAGE.id}`)
+
+    const row = page.getByRole("navigation", { name: "Message actions" })
+    const back = row.getByRole("link", { name: "Back" })
+    const del = row.getByRole("link", { name: "Delete" })
+    const actions = isFoldersFeatureEnabled()
+      ? [row.getByRole("link", { name: "Move" }), del]
+      : [del]
+    await expectOneRowClearOfMenu(page, back, actions)
+    await expect(del).toContainText("Delete")
+
+    await del.click()
+    await expect(page.getByTestId("delete-confirmation-modal")).toBeVisible()
+    await page.getByTestId("delete-confirmation-cancel").click()
+
+    if (isFoldersFeatureEnabled()) {
+      await actions[0].click()
+      await expect(page.getByTestId("move-message-modal")).toBeVisible()
+      await page.getByTestId("move-confirmation-cancel").click()
+    }
+
+    await back.click()
+    await expect(page).not.toHaveURL(/id=/)
+
+    await page.close()
+  })
+
+  test("narrow viewport: a Deleted message shows Restore and Erase on the right of one row", async ({
+    browser,
+  }) => {
+    const page = await createAuthenticatedPage(browser, users.peterParker.email)
+    await page.setViewportSize(NARROW_VIEWPORT)
+    await stubDetailApis(page, REGULAR_MESSAGE)
+
+    await page.route("**/messaging/api/v1/messages/restore", (route) =>
+      route.fulfill({
+        status: 200,
+        contentType: "application/json",
+        body: JSON.stringify({
+          data: { ids: [REGULAR_MESSAGE.id] },
+          error: null,
+        }),
+      }),
+    )
+
+    await page.goto(`/en/messages?id=${REGULAR_MESSAGE.id}&folder=deleted`)
+
+    const row = page.getByRole("navigation", { name: "Message actions" })
+    const back = row.getByRole("link", { name: "Back" })
+    const restore = row.getByRole("link", { name: "Restore" })
+    const erase = row.getByRole("link", { name: "Erase" })
+    await expectOneRowClearOfMenu(page, back, [restore, erase])
+    await expect(restore).toContainText("Restore")
+    await expect(erase).toContainText("Erase")
+
+    await erase.click()
+    await expect(page.getByTestId("erase-confirmation-modal")).toBeVisible()
+    await page.getByTestId("erase-confirmation-cancel").click()
+
+    await back.click()
+    await expect(page).not.toHaveURL(/id=/)
+    await page.goBack()
+    await expect(restore).toBeVisible()
+
+    const restoreRequest = page.waitForRequest(
+      (request) =>
+        request.method() === "POST" &&
+        request.url().includes("/messaging/api/v1/messages/restore"),
+    )
+    await restore.click()
+    await restoreRequest
+
+    await page.close()
+  })
+
   test("attachment-only message shows fallback text", async ({ browser }) => {
     const page = await createAuthenticatedPage(browser, users.peterParker.email)
     await stubDetailApis(page, ATTACHMENT_ONLY_MESSAGE)
@@ -359,6 +507,50 @@ test.describe("Message detail page @local", () => {
       ),
     ).toBeVisible()
     await expect(page.getByText("(no subject)")).toBeVisible()
+
+    await page.close()
+  })
+})
+
+test.describe("Application detail page @local", () => {
+  test("narrow viewport: Back is clear of the Menu and returns to the list", async ({
+    browser,
+  }) => {
+    const page = await createAuthenticatedPage(browser, users.peterParker.email)
+    await page.setViewportSize(NARROW_VIEWPORT)
+    await page.route(
+      "**/journey-builder/api/v1/external/user-submissions/*",
+      async (route) => {
+        await route.fulfill({
+          status: 200,
+          contentType: "application/json",
+          body: JSON.stringify({
+            data: {
+              id: "e2e-submission-1",
+              title: { en: "Apply for a licence" },
+              description: { en: "Licence application" },
+              organizationId: ids.organisationEducation,
+              journeyId: "e2e-journey",
+              status: "submitted",
+              createdAt: "2026-04-17T10:00:00Z",
+              updatedAt: "2026-04-17T10:00:00Z",
+              submittedAt: "2026-04-17T10:00:00Z",
+            },
+            error: null,
+          }),
+        })
+      },
+    )
+
+    await page.goto(`${urls.dashboard}/en/my-submissions?id=e2e-submission-1`)
+
+    const back = page
+      .getByRole("navigation", { name: "Application actions" })
+      .getByRole("link", { name: "Back" })
+    await expectOneRowClearOfMenu(page, back, [])
+
+    await back.click()
+    await expect(page).not.toHaveURL(/id=/)
 
     await page.close()
   })

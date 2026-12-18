@@ -6,6 +6,7 @@ import { usePathname, useSearchParams } from "next/navigation"
 import { type ReactNode, useEffect, useMemo } from "react"
 import { env } from "@/env/env.client"
 import { useIdleMount } from "@/hooks/use-idle-mount"
+import { urlOnPageHost } from "@/util/url-on-page-host"
 
 /**
  * Matomo / @ogcio/analytics-sdk wrapper used by every zone.
@@ -26,9 +27,12 @@ type ClientAnalyticsConfig = {
 }
 
 let analytics: Analytics | undefined
+let analyticsBaseUrl: string | undefined
 
 function getAnalytics(analyticsConfig: ClientAnalyticsConfig): Analytics {
-  if (analytics) return analytics
+  if (analytics && analyticsBaseUrl === analyticsConfig.baseUrl)
+    return analytics
+  analyticsBaseUrl = analyticsConfig.baseUrl
   analytics = new Analytics({
     ...analyticsConfig,
     logger: new ConsoleLogger({ level: "warn" }),
@@ -38,7 +42,7 @@ function getAnalytics(analyticsConfig: ClientAnalyticsConfig): Analytics {
 
 function getAnalyticsBaseUrl(): string | undefined {
   if (env.NEXT_PUBLIC_ANALYTICS_URL) {
-    return env.NEXT_PUBLIC_ANALYTICS_URL
+    return urlOnPageHost(env.NEXT_PUBLIC_ANALYTICS_URL)
   }
   const matomo = env.NEXT_PUBLIC_MATOMO_URL
   const protocol = env.NEXT_PUBLIC_MATOMO_PROTOCOL
@@ -47,8 +51,12 @@ function getAnalyticsBaseUrl(): string | undefined {
     // rewrites in `next dev`) to analytics.ogcio.gov.ie so the SDK's
     // GET /api/v1/websites/{id} is not blocked by CORS. Use /_next/…
     // so CDN/WAF allows the path (ad-hoc prefixes can return 403 at
-    // the edge).
-    const origin = new URL(env.NEXT_PUBLIC_BASE_URL).origin
+    // the edge). The export is one build on every portal host, so the
+    // host is the page's, not the one baked at build time.
+    const origin =
+      typeof window === "undefined"
+        ? new URL(env.NEXT_PUBLIC_BASE_URL).origin
+        : window.location.origin
     return `${origin}/_next/analytics-api`
   }
   return undefined

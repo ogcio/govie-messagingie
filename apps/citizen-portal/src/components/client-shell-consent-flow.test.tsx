@@ -1,6 +1,6 @@
 import { screen } from "@testing-library/react"
 import type { ReactNode } from "react"
-import { beforeEach, describe, expect, it, vi } from "vitest"
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
 
 const capturedEvents = vi.hoisted(
   () =>
@@ -18,8 +18,15 @@ const shellState = vi.hoisted(() => ({
   path: "/en/messages",
   onboardingResolved: true,
 }))
+const providerProps = vi.hoisted(() => ({
+  isConsentEnabled: undefined as boolean | undefined,
+}))
+const profileState = vi.hoisted(() => ({
+  data: undefined as { id: string; primaryUserId: string } | undefined,
+  error: undefined as Error | undefined,
+}))
 const authState = vi.hoisted(() => ({
-  user: undefined as { id: string } | undefined,
+  user: undefined as { id: string; sub?: string } | undefined,
   claims: undefined as
     | {
         roles?: string[]
@@ -42,8 +49,10 @@ vi.mock("@ogcio/consent/react", () => ({
   ConsentProvider: ({
     children,
     events,
+    isConsentEnabled,
   }: {
     children: ReactNode
+    isConsentEnabled?: boolean
     events: {
       onConsentDecision: (accepted: boolean) => void
       onConsentError: (error: string) => void
@@ -51,6 +60,7 @@ vi.mock("@ogcio/consent/react", () => ({
   }) => {
     capturedEvents.onConsentDecision = events.onConsentDecision
     capturedEvents.onConsentError = events.onConsentError
+    providerProps.isConsentEnabled = isConsentEnabled
     return <>{children}</>
   },
 }))
@@ -71,7 +81,11 @@ vi.mock("@ogcio/sag-client/react", () => ({
   PROFILE_PUBLIC_SERVANT_ROLE_NAME: "Profile Public Servant",
   DASHBOARD_PUBLIC_SERVANT_ROLE_NAME: "Dashboard Public Servant",
   useAuth: () => authState,
+  useGatewayFetch: () => profileState,
   useOnboardingGuard: () => ({ resolved: shellState.onboardingResolved }),
+}))
+vi.mock("@/components/linked-account-consent-notice", () => ({
+  LinkedAccountConsentNotice: () => <div>linked account notice</div>,
 }))
 vi.mock("@ogcio/sag-client", () => ({
   signIn: sagSignIn,
@@ -230,6 +244,57 @@ describe("ConsentFlow analytics", () => {
     capturedEvents.onConsentError?.("unavailable")
 
     expect(window.location.search).toBe("")
+  })
+})
+
+describe("ConsentFlow for linked accounts", () => {
+  const renderFlow = () =>
+    render(
+      <ConsentFlow locale='en' onLocaleChange={() => {}}>
+        {null}
+      </ConsentFlow>,
+    )
+
+  beforeEach(() => {
+    authState.user = { id: "user-1", sub: "user-1" }
+    profileState.data = undefined
+    profileState.error = undefined
+    providerProps.isConsentEnabled = undefined
+  })
+
+  afterEach(() => {
+    authState.user = undefined
+  })
+
+  it("holds the consent prompt until the profile is known", () => {
+    renderFlow()
+
+    expect(providerProps.isConsentEnabled).toBe(false)
+    expect(screen.queryByText("linked account notice")).not.toBeInTheDocument()
+  })
+
+  it("keeps the Accept and Decline prompt for a main account", () => {
+    profileState.data = { id: "main-1", primaryUserId: "main-1" }
+    renderFlow()
+
+    expect(providerProps.isConsentEnabled).toBe(true)
+    expect(screen.queryByText("linked account notice")).not.toBeInTheDocument()
+  })
+
+  it("replaces the prompt with the sign-in notice for a linked account", () => {
+    profileState.data = { id: "linked-1", primaryUserId: "main-1" }
+    renderFlow()
+
+    expect(providerProps.isConsentEnabled).toBe(false)
+    expect(screen.getByText("linked account notice")).toBeInTheDocument()
+  })
+
+  it("falls back to the normal prompt when the profile cannot be loaded", () => {
+    profileState.error = new Error("unavailable")
+    renderFlow()
+
+    expect(providerProps.isConsentEnabled).toBe(true)
+    expect(screen.queryByText("linked account notice")).not.toBeInTheDocument()
   })
 })
 

@@ -22,6 +22,23 @@ import { MessagingEventLogger, MessagingEventType } from "./event-logger.js";
 
 const MESSAGING_CONSENT_SUBJECT = "messaging";
 
+// Keep in step with citizen-portal SecureEmailViewer. A new tab is
+// target="_blank" only; rel is replaced so the sender cannot set opener.
+function anchorForNewTab(
+  tagName: string,
+  attribs: sanitizeHtml.Attributes,
+): sanitizeHtml.Tag {
+  const next = { ...attribs };
+  const opensNewTab = next.target?.trim().toLowerCase() === "_blank";
+  delete next.target;
+  delete next.rel;
+  if (opensNewTab) {
+    next.target = "_blank";
+    next.rel = "noopener noreferrer";
+  }
+  return { tagName, attribs: next };
+}
+
 export class MessagesProcessor {
   constructor(
     private readonly pool: Pool,
@@ -462,7 +479,7 @@ export class MessagesProcessor {
         "img",
       ],
       allowedAttributes: {
-        a: ["href", "title"],
+        a: ["href", "title", "target", "rel"],
         img: ["src", "alt", "title", "width", "height"],
         th: ["colspan", "rowspan"],
         td: ["colspan", "rowspan"],
@@ -472,6 +489,7 @@ export class MessagesProcessor {
         img: ["http", "https", "data"],
       },
       allowProtocolRelative: false,
+      transformTags: { a: anchorForNewTab },
     });
   }
 

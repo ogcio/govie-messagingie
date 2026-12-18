@@ -17,6 +17,14 @@ export enum SentMessageType {
   NonSecure = "email",
 }
 
+// Labels naming a message alike on bb.messaging.message.sent and the Link
+// landing count
+export type MessageIdentityLabels = {
+  [SentLabel.OrganizationId]: string;
+  [SentLabel.ExternalTemplateId]: string;
+  [SentLabel.JourneyId]?: string;
+};
+
 export type MessageSentLabels = {
   [SentLabel.OrganizationId]: string;
   [SentLabel.MessageType]: SentMessageType;

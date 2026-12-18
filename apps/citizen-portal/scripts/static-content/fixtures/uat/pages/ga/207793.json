@@ -7,12 +7,12 @@
       "id": 207792,
       "meta": {
         "type": "life_events.LifeEventPage",
-        "detail_url": "https://api.integration.uat.beta.gov.ie/v2/pages/207792/",
+        "detail_url": "https://govie-api-information-mediator-uat.apps.non-prod-02.3zuw.p1.openshiftapps.com/v2/pages/207792/",
         "html_url": null
       },
       "title": "Birth of a child"
     },
-    "detail_url": "https://api.integration.uat.beta.gov.ie/v2/pages/207793/",
+    "detail_url": "https://govie-api-information-mediator-uat.apps.non-prod-02.3zuw.p1.openshiftapps.com/v2/pages/207793/",
     "html_url": "https://www.uat.beta.gov.ie/ga/life-events/life-service-page-demo/",
     "slug": "life-service-page-demo",
     "show_in_menus": true,
@@ -23,7 +23,7 @@
       "id": 207789,
       "meta": {
         "type": "life_events.LifeEventsLandingPage",
-        "detail_url": "https://api.integration.uat.beta.gov.ie/v2/pages/207789/",
+        "detail_url": "https://govie-api-information-mediator-uat.apps.non-prod-02.3zuw.p1.openshiftapps.com/v2/pages/207789/",
         "html_url": null
       },
       "title": "Life Events GA"
@@ -55,8 +55,27 @@
     },
     {
       "type": "paragraph",
-      "value": "<h3 data-block-key=\"dc0ct\">Register the birth</h3><p data-block-key=\"6766s\">The hospital gives you a Birth Notification Form.</p><p data-block-key=\"6652k\">You should register the birth of your baby within 3 months of their birth. If you meet <a href=\"https://www.gov.ie/en/department-of-social-protection/services/register-a-birth-in-ireland/#how-to-register-a-birth-online\">certain criteria</a>, you can <a href=\"https://civilregistration.mywelfare.ie/\">register the birth online</a>. Otherwise, you should register the birth at <a href=\"https://www2.hse.ie/services/births-deaths-and-marriages/find-a-civil-registration-service/\">your local Civil Registration Service</a>.</p><p data-block-key=\"1b8it\">You should also <a href=\"https://forms.uat.services.gov.ie/en/67dbe89f14f22400128523b2-order-a-birth-certificate\">order copies of the birth certificate</a>.</p><h3 data-block-key=\"ava6r\">Get your baby's PPS Number</h3><p data-block-key=\"b31m8\">This is automatically issued after you register the birth.</p><p data-block-key=\"2j1p\">You'll need this for benefits, health services, and childcare supports.</p><h3 data-block-key=\"eatvi\">Apply for Child Benefit</h3><p data-block-key=\"9qcrr\">This is <a href=\"https://www.gov.ie/en/department-of-social-protection/services/child-benefit/\">a monthly payment of €140 per child</a>.</p><p data-block-key=\"29qjf\">To apply, you'll need your baby's PPS Number.</p>",
+      "value": "<h3 data-block-key=\"dc0ct\">Register the birth</h3><p data-block-key=\"6766s\">The hospital gives you a Birth Notification Form.</p><p data-block-key=\"6652k\">You should register the birth of your baby within 3 months of their birth. If you meet <a href=\"https://www.gov.ie/en/department-of-social-protection/services/register-a-birth-in-ireland/#how-to-register-a-birth-online\">certain criteria</a>, you can <a href=\"https://prototypes.uat.services.gov.ie/lea/registering-a-birth/\">register the birth online</a>. Otherwise, you should register the birth at <a href=\"https://www2.hse.ie/services/births-deaths-and-marriages/find-a-civil-registration-service/\">your local Civil Registration Service</a>.</p><p data-block-key=\"1b8it\">You should also <a href=\"https://journey.uat.services.gov.ie/journey/3ad76467-2979-4efd-bd80-93b0613c2bf0\">order copies of the birth certificate</a>.</p>",
       "id": "682c4d30-bf3f-453a-9988-8bc7c9344efd"
+    },
+    {
+      "type": "button_link",
+      "value": [
+        {
+          "type": "external_link",
+          "value": {
+            "link_url": "https://journey.uat.services.gov.ie/journey/3ad76467-2979-4efd-bd80-93b0613c2bf0",
+            "link_text": "Register a Birth"
+          },
+          "id": "01bbf29e-a890-47ea-98c0-6b755ca8c2b9"
+        }
+      ],
+      "id": "6e216bfc-49a6-4ae4-96e4-4ded223b5c80"
+    },
+    {
+      "type": "paragraph",
+      "value": "<p data-block-key=\"fiict\"></p><p data-block-key=\"a3i71\"></p><h3 data-block-key=\"ava6r\">Get your baby's PPS Number</h3><p data-block-key=\"b31m8\">This is automatically issued after you register the birth.</p><p data-block-key=\"2j1p\">You'll need this for benefits, health services, and childcare supports.</p><h3 data-block-key=\"eatvi\">Apply for Child Benefit</h3><p data-block-key=\"9qcrr\">This is <a href=\"https://www.gov.ie/en/department-of-social-protection/services/child-benefit/\">a monthly payment of €140 per child</a>.</p><p data-block-key=\"29qjf\">To apply, you'll need your baby's PPS Number.</p>",
+      "id": "0f6bfa4b-7c07-4d14-b65a-1c08b27bd25c"
     },
     {
       "type": "heading",

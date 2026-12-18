@@ -7,12 +7,12 @@
       "id": 210431,
       "meta": {
         "type": "life_events.LifeEventPage",
-        "detail_url": "https://api.integration.uat.beta.gov.ie/v2/pages/210431/",
+        "detail_url": "https://govie-api-information-mediator-uat.apps.non-prod-02.3zuw.p1.openshiftapps.com/v2/pages/210431/",
         "html_url": null
       },
       "title": "Renting a home"
     },
-    "detail_url": "https://api.integration.uat.beta.gov.ie/v2/pages/210432/",
+    "detail_url": "https://govie-api-information-mediator-uat.apps.non-prod-02.3zuw.p1.openshiftapps.com/v2/pages/210432/",
     "html_url": "https://www.uat.beta.gov.ie/ga/life-events/renting-a-home/",
     "slug": "renting-a-home",
     "show_in_menus": true,
@@ -23,7 +23,7 @@
       "id": 207789,
       "meta": {
         "type": "life_events.LifeEventsLandingPage",
-        "detail_url": "https://api.integration.uat.beta.gov.ie/v2/pages/207789/",
+        "detail_url": "https://govie-api-information-mediator-uat.apps.non-prod-02.3zuw.p1.openshiftapps.com/v2/pages/207789/",
         "html_url": null
       },
       "title": "Life Events GA"

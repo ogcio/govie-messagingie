@@ -141,11 +141,11 @@ describe("buildIframeUrlList — cross-block fan-out gating (AB#39580)", () => {
     expect(urls).not.toContain(MYGOVID_END_SESSION_URL)
   })
 
-  it("includes Payments, Journey-Builder, and Forms sign-out by default (citizen)", () => {
+  it("includes Payments and Journey-Builder sign-out by default (citizen)", () => {
     const urls = buildIframeUrlList("citizen")
     expect(urls).toContain(PAYMENTS_SIGNOUT)
     expect(urls).toContain(JOURNEY_SIGNOUT)
-    expect(urls).toContain(FORMS_SIGNOUT)
+    expect(urls).not.toContain(FORMS_SIGNOUT)
     // The shared SAG session is always cleared.
     expect(urls).toContain(CLEAR_SESSION)
   })
@@ -155,7 +155,7 @@ describe("buildIframeUrlList — cross-block fan-out gating (AB#39580)", () => {
     const urls = buildIframeUrlList("citizen")
     expect(urls).not.toContain(JOURNEY_SIGNOUT)
     expect(urls).toContain(PAYMENTS_SIGNOUT)
-    expect(urls).toContain(FORMS_SIGNOUT)
+    expect(urls).not.toContain(FORMS_SIGNOUT)
     expect(urls).toContain(CLEAR_SESSION)
   })
 
@@ -164,16 +164,7 @@ describe("buildIframeUrlList — cross-block fan-out gating (AB#39580)", () => {
     const urls = buildIframeUrlList("citizen")
     expect(urls).not.toContain(PAYMENTS_SIGNOUT)
     expect(urls).toContain(JOURNEY_SIGNOUT)
-    expect(urls).toContain(FORMS_SIGNOUT)
-    expect(urls).toContain(CLEAR_SESSION)
-  })
-
-  it("omits the Forms iframe when forms integration is disabled", () => {
-    flagState.forms = false
-    const urls = buildIframeUrlList("citizen")
     expect(urls).not.toContain(FORMS_SIGNOUT)
-    expect(urls).toContain(JOURNEY_SIGNOUT)
-    expect(urls).toContain(PAYMENTS_SIGNOUT)
     expect(urls).toContain(CLEAR_SESSION)
   })
 

@@ -7,12 +7,12 @@
       "id": 208335,
       "meta": {
         "type": "life_events.LifeEventPage",
-        "detail_url": "https://api.integration.uat.beta.gov.ie/v2/pages/208335/",
+        "detail_url": "https://govie-api-information-mediator-uat.apps.non-prod-02.3zuw.p1.openshiftapps.com/v2/pages/208335/",
         "html_url": null
       },
       "title": "Losing a job"
     },
-    "detail_url": "https://api.integration.uat.beta.gov.ie/v2/pages/208336/",
+    "detail_url": "https://govie-api-information-mediator-uat.apps.non-prod-02.3zuw.p1.openshiftapps.com/v2/pages/208336/",
     "html_url": "https://www.uat.beta.gov.ie/ga/life-events/losing-a-job/",
     "slug": "losing-a-job",
     "show_in_menus": true,
@@ -23,7 +23,7 @@
       "id": 207789,
       "meta": {
         "type": "life_events.LifeEventsLandingPage",
-        "detail_url": "https://api.integration.uat.beta.gov.ie/v2/pages/207789/",
+        "detail_url": "https://govie-api-information-mediator-uat.apps.non-prod-02.3zuw.p1.openshiftapps.com/v2/pages/207789/",
         "html_url": null
       },
       "title": "Life Events GA"
@@ -105,7 +105,7 @@
     },
     {
       "type": "paragraph",
-      "value": "<p data-block-key=\"vz5lb\">Contact the <a data-api-url=\"https://api.integration.uat.beta.gov.ie/v2/pages/26936/\" data-page-id=\"26936\" href=\"https://www.uat.beta.gov.ie/ga/oifig-na-nachomharc-leasa-sh%C3%B3isialaigh/feachtais/oifig-achomhairc-leasa-sh%C3%B3isialaigh/\">Social Welfare Appeals Office,</a> which is independent of the Department of Social Protection.</p>",
+      "value": "<p data-block-key=\"vz5lb\">Contact the <a data-api-url=\"https://govie-api-information-mediator-uat.apps.non-prod-02.3zuw.p1.openshiftapps.com/v2/pages/26936/\" data-page-id=\"26936\" href=\"https://www.uat.beta.gov.ie/ga/oifig-na-nachomharc-leasa-sh%C3%B3isialaigh/feachtais/oifig-achomhairc-leasa-sh%C3%B3isialaigh/\">Social Welfare Appeals Office,</a> which is independent of the Department of Social Protection.</p>",
       "id": "e4a0d36f-c264-4586-b5b1-26f885610b30"
     }
   ],

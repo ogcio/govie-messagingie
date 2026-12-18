@@ -26,7 +26,7 @@ const IMPORT_TIMEOUT = 60_000
 export const MESSAGE_SUBJECT = "Test Subject"
 
 /** Covers two sign-ins, a send and its delivery. */
-export const SENDER_SETUP_TIMEOUT = 300_000
+export const SENDER_SETUP_TIMEOUT = 120_000
 
 /** A public servant sending the E2E template to one citizen. */
 export type MessageSender = {

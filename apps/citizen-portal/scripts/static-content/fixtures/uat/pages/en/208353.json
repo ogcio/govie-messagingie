@@ -4,7 +4,7 @@
     "type": "life_events.LifeEventPage",
     "locale": "en",
     "alias_of": null,
-    "detail_url": "https://api.integration.uat.beta.gov.ie/v2/pages/208353/",
+    "detail_url": "https://govie-api-information-mediator-uat.apps.non-prod-02.3zuw.p1.openshiftapps.com/v2/pages/208353/",
     "html_url": "https://www.uat.beta.gov.ie/en/life-events/supporting-the-bereaved-death-of-a-loved-one/",
     "slug": "supporting-the-bereaved-death-of-a-loved-one",
     "show_in_menus": true,
@@ -15,7 +15,7 @@
       "id": 207788,
       "meta": {
         "type": "life_events.LifeEventsLandingPage",
-        "detail_url": "https://api.integration.uat.beta.gov.ie/v2/pages/207788/",
+        "detail_url": "https://govie-api-information-mediator-uat.apps.non-prod-02.3zuw.p1.openshiftapps.com/v2/pages/207788/",
         "html_url": null
       },
       "title": "Life Events"
@@ -23,7 +23,7 @@
   },
   "title": "Supporting the bereaved - Death of a loved one",
   "highlighted": false,
-  "category": "Bereavement",
+  "category": null,
   "body": [
     {
       "type": "paragraph",
@@ -37,7 +37,7 @@
     },
     {
       "type": "paragraph",
-      "value": "<h3 data-block-key=\"zl6ix\">Expected death</h3><p data-block-key=\"fanuf\">If the death occurs at home or elsewhere, such as a hospital or nursing home, a doctor must be contacted to confirm the death and issue a Medical Certificate of Cause of Death (MCDD). This certificate is ordered by the registered medical practitioner.</p><p data-block-key=\"fkeq1\">If the death occurs in a hospital or nursing home, staff usually handle first steps and contact the family.</p><p data-block-key=\"7u6bk\">The MCDD is given to a relative or civil partner of the deceased, or if there are none, to another qualified informant.</p><p data-block-key=\"bl1r9\"><a href=\"https://www.gov.ie/en/department-of-social-protection/services/register-a-death-in-ireland/#qualified-informant\">Access a list of qualified informants</a>.</p><h3 data-block-key=\"2essb\">Sudden or unexpected death</h3><p data-block-key=\"9dkka\">If the death is sudden or unexpected, <a href=\"https://www.garda.ie\">An Garda Síochána</a> and <a data-api-url=\"https://api.integration.uat.beta.gov.ie/v2/pages/121119/\" data-page-id=\"121119\" href=\"https://www.uat.beta.gov.ie/en/department-of-justice-home-affairs-and-migration/services/register-a-death-with-the-coroner/\">the Coroner</a> must be notified.</p><h3 data-block-key=\"494n2\">Death of an Irish citizen abroad</h3><p data-block-key=\"3mg51\">Where an Irish citizen dies abroad and they were ordinarily resident in Ireland within 5 years of their death, it is possible to <a href=\"https://gov.ie/en/department-of-social-protection/services/record-of-death-abroad/\">have the death recorded in the record of deaths abroad</a>.</p>",
+      "value": "<h3 data-block-key=\"zl6ix\">Expected death</h3><p data-block-key=\"fanuf\">If the death occurs at home or elsewhere, such as a hospital or nursing home, a doctor must be contacted to confirm the death and issue a Medical Certificate of Cause of Death (MCDD). This certificate is ordered by the registered medical practitioner.</p><p data-block-key=\"fkeq1\">If the death occurs in a hospital or nursing home, staff usually handle first steps and contact the family.</p><p data-block-key=\"7u6bk\">The MCDD is given to a relative or civil partner of the deceased, or if there are none, to another qualified informant.</p><p data-block-key=\"bl1r9\"><a href=\"https://www.gov.ie/en/department-of-social-protection/services/register-a-death-in-ireland/#qualified-informant\">Access a list of qualified informants</a>.</p><h3 data-block-key=\"2essb\">Sudden or unexpected death</h3><p data-block-key=\"9dkka\">If the death is sudden or unexpected, <a href=\"https://www.garda.ie\">An Garda Síochána</a> and <a data-api-url=\"https://govie-api-information-mediator-uat.apps.non-prod-02.3zuw.p1.openshiftapps.com/v2/pages/121119/\" data-page-id=\"121119\" href=\"https://www.uat.beta.gov.ie/en/department-of-justice-home-affairs-and-migration/services/register-a-death-with-the-coroner/\">the Coroner</a> must be notified.</p><h3 data-block-key=\"494n2\">Death of an Irish citizen abroad</h3><p data-block-key=\"3mg51\">Where an Irish citizen dies abroad and they were ordinarily resident in Ireland within 5 years of their death, it is possible to <a href=\"https://gov.ie/en/department-of-social-protection/services/record-of-death-abroad/\">have the death recorded in the record of deaths abroad</a>.</p>",
       "id": "281c66d6-9083-4522-9543-f7ac17fc8cee"
     },
     {
@@ -61,13 +61,27 @@
       "id": "5fbfc106-c534-49c9-a85f-a7ef2da32604"
     },
     {
+      "type": "button_link",
+      "value": [
+        {
+          "type": "external_link",
+          "value": {
+            "link_url": "https://journey.uat.services.gov.ie/journey/0a1e7dc1-e37c-471e-ab9d-48580681712d",
+            "link_text": "Register a Death"
+          },
+          "id": "302b0097-ed24-4d8b-8958-c05a9fee75c6"
+        }
+      ],
+      "id": "bd93677b-a0c8-45d3-bfa5-323ac52ed776"
+    },
+    {
       "type": "heading",
       "value": "Order a death certificate",
       "id": "abc4f003-a9af-41cb-a4a0-3f4df11369a4"
     },
     {
       "type": "paragraph",
-      "value": "<p data-block-key=\"zl6ix\">While it is free to register a death, ordering a death certificate costs €20.</p><p data-block-key=\"cj32a\"><a href=\"https://forms.uat.services.gov.ie/en/68dced09fd03e507fcdecee0-order-a-death-certificate\">Order a death certificate online</a>.</p><p data-block-key=\"e38f8\">You can also order one from the <a href=\"https://gov.ie/en/department-of-social-protection/campaigns/general-register-office/\">General Register Office</a> by downloading and emailing the below form to <a href=\"mailto:GROonlinepayments@welfare.ie\">GROonlinepayments@welfare.ie</a>.</p><p data-block-key=\"5du8i\"><a data-document-id=\"127008\" href=\"https://assets.uat.beta.gov.ie/static/documents/application-for-certificate-of-birthdeathmarriageadoptioncivil-partnership-by-email.pdf\">Application for certificate of Birth/Death/Marriage/Adoption/Civil Partnership (by email)</a></p><p data-block-key=\"a0d18\"><a href=\"https://www.gov.ie/en/department-of-social-protection/campaigns/general-register-office/\">More information on ordering certificates</a>.</p>",
+      "value": "<p data-block-key=\"zl6ix\">While it is free to register a death, ordering a death certificate costs €20.</p><p data-block-key=\"cj32a\"><a href=\"https://journey.uat.services.gov.ie/journey/0a1e7dc1-e37c-471e-ab9d-48580681712d\">Order a death certificate online</a>.</p><p data-block-key=\"e38f8\">You can also order one from the <a href=\"https://gov.ie/en/department-of-social-protection/campaigns/general-register-office/\">General Register Office</a> by downloading and emailing the below form to <a href=\"mailto:GROonlinepayments@welfare.ie\">GROonlinepayments@welfare.ie</a>.</p><p data-block-key=\"5du8i\"><a data-document-id=\"127008\" href=\"https://assets.uat.beta.gov.ie/static/documents/application-for-certificate-of-birthdeathmarriageadoptioncivil-partnership-by-email.pdf\">Application for certificate of Birth/Death/Marriage/Adoption/Civil Partnership (by email)</a></p><p data-block-key=\"a0d18\"><a href=\"https://www.gov.ie/en/department-of-social-protection/campaigns/general-register-office/\">More information on ordering certificates</a>.</p>",
       "id": "8486a750-d416-41f6-bbf3-f2f136b18ec1"
     },
     {

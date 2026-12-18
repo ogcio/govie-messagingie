@@ -29,4 +29,26 @@ describe("SecureEmailViewer", () => {
     expect(link).toHaveAttribute("href", "https://forms.example/download")
     expect(link).not.toHaveAttribute("target")
   })
+
+  it("opens a link that asks for a new tab, without giving that tab access back", () => {
+    render(
+      <SecureEmailViewer content='<a href="https://forms.example/download" target="_blank" rel="opener">Download</a>' />,
+    )
+    const link = screen.getByRole("link", { name: "Download" })
+
+    expect(link).toHaveAttribute("href", "https://forms.example/download")
+    expect(link).toHaveAttribute("target", "_blank")
+    expect(link).toHaveAttribute("rel", "noopener noreferrer")
+  })
+
+  it("drops a link target that would leave the message page", () => {
+    render(
+      <SecureEmailViewer content='<a href="https://forms.example/download" target="_top" rel="nofollow">Download</a>' />,
+    )
+    const link = screen.getByRole("link", { name: "Download" })
+
+    expect(link).toHaveAttribute("href", "https://forms.example/download")
+    expect(link).not.toHaveAttribute("target")
+    expect(link).not.toHaveAttribute("rel")
+  })
 })

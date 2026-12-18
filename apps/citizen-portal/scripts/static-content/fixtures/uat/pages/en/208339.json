@@ -4,7 +4,7 @@
     "type": "life_events.LifeEventPage",
     "locale": "en",
     "alias_of": null,
-    "detail_url": "https://api.integration.uat.beta.gov.ie/v2/pages/208339/",
+    "detail_url": "https://govie-api-information-mediator-uat.apps.non-prod-02.3zuw.p1.openshiftapps.com/v2/pages/208339/",
     "html_url": "https://www.uat.beta.gov.ie/en/life-events/marriage/",
     "slug": "marriage",
     "show_in_menus": true,
@@ -15,7 +15,7 @@
       "id": 207788,
       "meta": {
         "type": "life_events.LifeEventsLandingPage",
-        "detail_url": "https://api.integration.uat.beta.gov.ie/v2/pages/207788/",
+        "detail_url": "https://govie-api-information-mediator-uat.apps.non-prod-02.3zuw.p1.openshiftapps.com/v2/pages/207788/",
         "html_url": null
       },
       "title": "Life Events"
@@ -23,7 +23,7 @@
   },
   "title": "Marriage",
   "highlighted": false,
-  "category": "Relationships",
+  "category": null,
   "body": [
     {
       "type": "paragraph",
@@ -71,13 +71,27 @@
       "id": "1c22965d-c1fb-43d5-bbf1-6d8cb6444266"
     },
     {
+      "type": "button_link",
+      "value": [
+        {
+          "type": "external_link",
+          "value": {
+            "link_url": "https://journey.uat.services.gov.ie/journey/c6ec9f96-903d-4610-b830-f66f9cb69602",
+            "link_text": "Register a Marriage"
+          },
+          "id": "1b42dd0b-cbec-4b51-b24d-fa8805607e50"
+        }
+      ],
+      "id": "b6e6d50f-fccd-42c7-a80b-81bef1e9d79a"
+    },
+    {
       "type": "heading",
       "value": "Get a marriage certificate",
       "id": "c5571ca1-3e2b-4623-b8c0-eacc8fbf2314"
     },
     {
       "type": "paragraph",
-      "value": "<p data-block-key=\"8h5mk\">Order a marriage certificate <a href=\"https://lifeevents.hse.ie/\">online</a>, by post or in person from any <a href=\"https://www2.hse.ie/services/births-deaths-and-marriages/contact-a-civil-registration-service.html\">civil registration service.</a></p><p data-block-key=\"em51i\">To get a marriage certificate you need to provide:</p><ul><li data-block-key=\"4rspg\">couple's full names before marriage</li><li data-block-key=\"aqc54\">date of marriage or approximate date if not known</li><li data-block-key=\"6lq31\">name and full address of church, civil registration office or venue where the marriage took place</li></ul>",
+      "value": "<p data-block-key=\"8h5mk\">Order a marriage certificate <a href=\"https://journey.uat.services.gov.ie/journey/c6ec9f96-903d-4610-b830-f66f9cb69602\">online</a>, by post or in person from any <a href=\"https://www2.hse.ie/services/births-deaths-and-marriages/contact-a-civil-registration-service.html\">civil registration service.</a></p><p data-block-key=\"em51i\">To get a marriage certificate you need to provide:</p><ul><li data-block-key=\"4rspg\">couple's full names before marriage</li><li data-block-key=\"aqc54\">date of marriage or approximate date if not known</li><li data-block-key=\"6lq31\">name and full address of church, civil registration office or venue where the marriage took place</li></ul>",
       "id": "8e76a00f-297a-4e8a-9038-1ff09f202b5e"
     },
     {

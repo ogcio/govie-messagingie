@@ -1,0 +1,55 @@
+{
+  "id": 214305,
+  "meta": {
+    "type": "life_events.LifeEventPage",
+    "locale": "en",
+    "alias_of": null,
+    "detail_url": "https://govie-api-information-mediator-uat.apps.non-prod-02.3zuw.p1.openshiftapps.com/v2/pages/214305/",
+    "html_url": "https://www.uat.beta.gov.ie/en/life-events/order-a-birth-certificate-demo/",
+    "slug": "order-a-birth-certificate-demo",
+    "show_in_menus": true,
+    "seo_title": "",
+    "search_description": "",
+    "first_published_at": "2026-11-18T11:14:00Z",
+    "parent": {
+      "id": 207788,
+      "meta": {
+        "type": "life_events.LifeEventsLandingPage",
+        "detail_url": "https://govie-api-information-mediator-uat.apps.non-prod-02.3zuw.p1.openshiftapps.com/v2/pages/207788/",
+        "html_url": null
+      },
+      "title": "Life Events"
+    }
+  },
+  "title": "Order a birth certificate",
+  "highlighted": false,
+  "category": null,
+  "body": [
+    {
+      "type": "paragraph",
+      "value": "<p data-block-key=\"0gnml\">Use this service to order a certified copy of a birth certificate for yourself, or for a child you are the parent or legal guardian of.</p><h3 data-block-key=\"bqe1t\">Getting ready to apply</h3><p data-block-key=\"bkv0g\">Before you start, you will need:</p><ul><li data-block-key=\"3vhib\">a verified MyGovID account</li><li data-block-key=\"a510v\">the PPSN of the person named on the certificate</li><li data-block-key=\"3umgk\">a debit or credit card - the fee is €20 for each certified copy</li></ul><p data-block-key=\"1boc8\">The certificate is issued as a secure PDF to your Messaging Inbox, usually within 5 working days. Paper copies by post are not available through this service.</p>",
+      "id": "5c133bed-70d1-4bbc-8470-b90e4d53adc4"
+    },
+    {
+      "type": "button_link",
+      "value": [
+        {
+          "type": "external_link",
+          "value": {
+            "link_url": "https://journey.uat.services.gov.ie/journey/3ad76467-2979-4efd-bd80-93b0613c2bf0",
+            "link_text": "Start application"
+          },
+          "id": "5597ffe7-c03e-47da-a2c8-0f5322e54325"
+        }
+      ],
+      "id": "2654bc9b-1dfb-40ea-90b6-b8ee1af828ff"
+    },
+    {
+      "type": "paragraph",
+      "value": "<h3 data-block-key=\"bg9ms\">How long it takes</h3><p data-block-key=\"ad3op\">This application takes approximately 5 minutes to complete.</p><h3 data-block-key=\"669gf\">When you can apply</h3><p data-block-key=\"1mfh5\">Any time after the birth is registered. A new baby's PPS number is issued automatically after registration.</p><h3 data-block-key=\"5uedn\">What happens next</h3><p data-block-key=\"2es2g\">You'll get a message when we receive your request, and another while it's being processed.</p><h3 data-block-key=\"ensdt\">Order in person or by post</h3><p data-block-key=\"f4887\">You can also order a certificate at any Civil Registration Service office, or by post from the General Register office. Bring photo ID and the details of the birth. The same €20 fee applies.</p><p data-block-key=\"dvmnu\"><a href=\"https://www2.hse.ie/services/civil-registration-services/\">Find a civil registration service</a></p>",
+      "id": "b7cfa089-2dc8-4a09-876c-9dc32e18d5c5"
+    }
+  ],
+  "services": [],
+  "guidance": []
+}

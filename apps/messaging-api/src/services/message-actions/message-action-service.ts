@@ -5,12 +5,18 @@ import type { Pool } from "pg";
 import type { DB } from "../../db/schema.js";
 import { MessageActionModel } from "../../models/message-action-model.js";
 import type { PutMessageActionBody } from "../../types/message-actions.js";
-import { messagesReadCounter } from "../../utils/metrics.js";
+import { PublicSecurity } from "../../types/security-levels.js";
+import { requestGeohash } from "../../utils/geo.js";
+import {
+  bbActionPerformedCounter,
+  messagesReadCounter,
+} from "../../utils/metrics.js";
 import {
   MessagingEventLogger,
   MessagingEventType,
 } from "../messages/event-logger.js";
 import { ProfilePersonalSdkWrapper } from "../users/profile-personal-sdk-wrapper.js";
+import { linkLandingLabels } from "./link-landing-labels.js";
 
 /**
  * Business logic for the `message-actions` domain. Composes
@@ -44,25 +50,64 @@ export class MessageActionService {
     if (!recipient) {
       throw httpErrors.notFound("message not found");
     }
-    if (recipient.recipientUserId !== loggedInUser.userId) {
-      const profileSdk = new ProfilePersonalSdkWrapper(
-        this.logger,
-        loggedInUser,
-      );
-      const linkedProfilesIds = await profileSdk.getLinkedProfileIds(
-        loggedInUser.userId,
-      );
-
-      if (!linkedProfilesIds.includes(recipient.recipientUserId)) {
-        throw httpErrors.notFound("message not found for user");
-      }
-    }
+    await this.ensureRecipient(loggedInUser, recipient.recipientUserId);
 
     await this.setMessageReadStatus({
       body,
       userId: recipient.recipientUserId,
       organizationId: recipient.organizationId,
     });
+  }
+
+  // Counts one Link landing on a message the signed-in user is the Recipient of
+  async recordLanding(params: {
+    loggedInUser: { userId: string; accessToken: string };
+    messageId: string;
+  }): Promise<void> {
+    const target = await this.model.findLandingTarget(params.messageId);
+    if (!target) {
+      throw httpErrors.notFound("message not found");
+    }
+    await this.ensureRecipient(params.loggedInUser, target.recipientUserId);
+
+    // Only a Secure notification carries a MessagingIE link
+    if (target.securityLevel === PublicSecurity) {
+      return;
+    }
+
+    // A metrics failure must never fail the Recipient's landing
+    try {
+      bbActionPerformedCounter.add(
+        1,
+        linkLandingLabels({
+          organizationId: target.organizationId,
+          messageMetadata: target.metadata ?? undefined,
+          geohash: requestGeohash(),
+        }),
+      );
+    } catch (err) {
+      this.logger.error({ error: err }, "Failed to count link landing");
+    }
+  }
+
+  // The signed-in user, or one of their linked profiles, must be the
+  // message's recipient; anyone else gets the same 404 as a missing message
+  private async ensureRecipient(
+    loggedInUser: { userId: string; accessToken: string },
+    recipientUserId: string,
+  ): Promise<void> {
+    if (recipientUserId === loggedInUser.userId) {
+      return;
+    }
+
+    const profileSdk = new ProfilePersonalSdkWrapper(this.logger, loggedInUser);
+    const linkedProfilesIds = await profileSdk.getLinkedProfileIds(
+      loggedInUser.userId,
+    );
+
+    if (!linkedProfilesIds.includes(recipientUserId)) {
+      throw httpErrors.notFound("message not found for user");
+    }
   }
 
   private async setMessageReadStatus(params: {

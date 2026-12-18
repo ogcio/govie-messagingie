@@ -21,15 +21,18 @@ export function UserMenuDrawer({
   languageLabel,
   showProfileLink = true,
   children,
-}: PropsWithChildren<{
-  /** Usually `<PublicName>`; a plain string for pre-profile surfaces. */
-  name: ReactNode
-  profileHref: string
-  onSignOut: () => void
-  languageHref: string
-  languageLabel: string
-  showProfileLink?: boolean
-}>) {
+}: PropsWithChildren<
+  {
+    /** Usually `<PublicName>`; a plain string for pre-profile surfaces. */
+    name: ReactNode
+    onSignOut: () => void
+    languageHref: string
+    languageLabel: string
+  } & (
+    | { showProfileLink?: true; profileHref: string }
+    | { showProfileLink: false; profileHref?: string }
+  )
+>) {
   const t = useTranslations("navigation.userMenu")
 
   return (

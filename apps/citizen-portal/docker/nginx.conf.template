@@ -253,7 +253,7 @@ http {
     add_header X-Content-Type-Options "nosniff" always;
     add_header Referrer-Policy "strict-origin-when-cross-origin" always;
     add_header Strict-Transport-Security "max-age=63072000; includeSubDomains; preload" always;
-    add_header Content-Security-Policy-Report-Only "default-src 'self'; script-src 'self' 'unsafe-inline' ${ANALYTICS_TRACKER_ORIGIN}; style-src 'self' 'unsafe-inline'; img-src 'self' data: ${ANALYTICS_TRACKER_ORIGIN}; font-src 'self'; connect-src 'self' https://*.services.gov.ie https://analytics.ogcio.gov.ie ${ANALYTICS_MANAGEMENT_API_ORIGIN} ${ANALYTICS_TRACKER_ORIGIN}; frame-ancestors 'self'; base-uri 'self'; form-action 'self'" always;
+    add_header Content-Security-Policy-Report-Only "default-src 'self'; script-src 'self' 'unsafe-inline' ${ANALYTICS_TRACKER_ORIGIN}; style-src 'self' 'unsafe-inline'; img-src 'self' data: ${ANALYTICS_TRACKER_ORIGIN}; font-src 'self'; connect-src 'self' https://*.services.gov.ie https://analytics.ogcio.gov.ie ${ANALYTICS_MANAGEMENT_API_ORIGIN} ${ANALYTICS_TRACKER_ORIGIN} ${NEXT_PUBLIC_FORMS_URL}; frame-ancestors 'self'; base-uri 'self'; form-action 'self'" always;
     add_header Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=(), magnetometer=(), gyroscope=(), accelerometer=()" always;
     add_header X-Permitted-Cross-Domain-Policies "none" always;
     add_header Cross-Origin-Opener-Policy "same-origin" always;
@@ -288,7 +288,7 @@ http {
     }
 
     # Static assets not covered by _next/static (favicons, images, fonts, manifests)
-    location ~* \.(?:ico|gif|jpe?g|png|webp|avif|svg|woff2?|ttf|eot|otf|webmanifest|xml|txt)$ {
+    location ~* \.(?:ico|gif|jpe?g|png|webp|avif|svg|woff2?|ttf|eot|otf|webmanifest|xml)$ {
       otel_trace off;
       add_header Cache-Control "public, max-age=604800, stale-while-revalidate=86400" always;
       add_header X-Content-Type-Options "nosniff" always;

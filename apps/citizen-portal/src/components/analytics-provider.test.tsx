@@ -59,6 +59,7 @@ describe("AnalyticsProvider", () => {
     analytics.isInitialized.mockReset()
     analytics.isInitialized.mockReturnValue(false)
     analytics.track.pageView.mockReset()
+    vi.unstubAllGlobals()
   })
 
   it("renders children when analytics is not configured", () => {
@@ -90,6 +91,28 @@ describe("AnalyticsProvider", () => {
       }),
     )
     expect(analytics.initClientTracker).not.toHaveBeenCalled()
+  })
+
+  it("calls the analytics proxy on the host that served the page", () => {
+    env.NEXT_PUBLIC_ANALYTICS_URL = "https://messaging.test/_next/analytics-api"
+    env.NEXT_PUBLIC_ANALYTICS_WEBSITE_ID = "site-1"
+    vi.stubGlobal("location", {
+      ...window.location,
+      origin: "https://profile.test",
+      href: "https://profile.test/en",
+    })
+
+    render(
+      <AnalyticsProvider>
+        <span>content</span>
+      </AnalyticsProvider>,
+    )
+
+    expect(Analytics).toHaveBeenCalledWith(
+      expect.objectContaining({
+        baseUrl: "https://profile.test/_next/analytics-api",
+      }),
+    )
   })
 
   it("uses the same-origin Matomo proxy and initialises when idle", async () => {

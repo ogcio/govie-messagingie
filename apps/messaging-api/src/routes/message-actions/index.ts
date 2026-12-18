@@ -1,6 +1,10 @@
+import { constants } from "node:http2";
 import type { FastifyInstance } from "fastify";
 import { MessageActionService } from "../../services/message-actions/message-action-service.js";
 import {
+  type PostMessageLandingParams,
+  PostMessageLandingReqSchema,
+  type PostMessageLandingResponse,
   type PutMessageActionBody,
   type PutMessageActionParams,
   PutMessageActionReqSchema,
@@ -42,6 +46,42 @@ export default async function messagesActions(app: FastifyInstance) {
         },
         body: req.body,
       });
+    },
+  );
+
+  // Counts a Link landing: the Recipient followed a Secure notification's link
+  // to this message
+  app.post<{
+    Params: PostMessageLandingParams;
+    Response: PostMessageLandingResponse;
+  }>(
+    "/:messageId/landings",
+    {
+      preValidation: (req, res) =>
+        app.checkPermissions(
+          req,
+          res,
+          [Permissions.MessageSelf.Write, Permissions.OnboardedCitizen],
+          { method: "AND" },
+        ),
+      schema: PostMessageLandingReqSchema,
+    },
+    async function postMessageLanding(req, reply) {
+      const userData = req.ensureUserIsSet();
+
+      await new MessageActionService(
+        app.db,
+        app.pg.pool,
+        req.log,
+      ).recordLanding({
+        loggedInUser: {
+          userId: userData.userId,
+          accessToken: userData.accessToken,
+        },
+        messageId: req.params.messageId,
+      });
+
+      reply.statusCode = constants.HTTP_STATUS_NO_CONTENT;
     },
   );
 }

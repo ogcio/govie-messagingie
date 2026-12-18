@@ -88,12 +88,19 @@ async function main(): Promise<void> {
     )
   }
 
-  const withBody = servicePages.filter(
-    (page) =>
-      page.meta.locale === SOURCE_LOCALE &&
-      Array.isArray(page.body) &&
-      page.body.length > 0,
-  )
+  // A service gets its own page when it links to a page with a body that no
+  // category lists: a CMS page, or a life event left out of the categories.
+  const listed = new Set(categoryLifeEvents(landing))
+  const byId = new Map(pages.map((page) => [page.id, page]))
+  const withBody = [...new Set(lifeEvents.flatMap(serviceLinks))]
+    .filter((id) => !listed.has(id))
+    .flatMap((id) => byId.get(id) ?? [])
+    .filter(
+      (page) =>
+        page.meta.locale === SOURCE_LOCALE &&
+        Array.isArray(page.body) &&
+        page.body.length > 0,
+    )
   console.log(
     `record-uat-fixtures: wrote ${pages.length} pages from ${config.api.baseUrl}: ` +
       `the landing page, ${lifeEvents.length} life events, ` +
@@ -109,6 +116,18 @@ async function main(): Promise<void> {
   console.log(
     "record-uat-fixtures: update the date and notes in fixtures/uat/README.md",
   )
+}
+
+function categoryLifeEvents(landing: Page): number[] {
+  const categories = Array.isArray(landing.categories) ? landing.categories : []
+  return categories.flatMap((category) => {
+    const lifeEvents = category?.value?.life_events
+    return Array.isArray(lifeEvents)
+      ? lifeEvents.flatMap((lifeEvent) =>
+          typeof lifeEvent?.id === "number" ? [lifeEvent.id] : [],
+        )
+      : []
+  })
 }
 
 function serviceLinks(page: Page): number[] {

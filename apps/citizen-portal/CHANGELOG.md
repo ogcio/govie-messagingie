@@ -1,5 +1,53 @@
 # Changelog
 
+## [0.1.13](https://github.com/ogcio/govie-services-messaging/compare/citizen-portal-v0.1.12...citizen-portal-v0.1.13) (2026-12-18)
+
+
+### Bug Fixes
+
+* **citizen-portal:** ask linked accounts to sign in with the main account for consent AB[#42524](https://github.com/ogcio/govie-services-messaging/issues/42524) ([#1245](https://github.com/ogcio/govie-services-messaging/issues/1245)) ([ab042d5](https://github.com/ogcio/govie-services-messaging/commit/ab042d5ac919ac5aedb97e5749ade3386eb57bf5))
+* move runtime image to node 26-alpine3.23 AB[#48915](https://github.com/ogcio/govie-services-messaging/issues/48915) ([#1255](https://github.com/ogcio/govie-services-messaging/issues/1255)) ([402fb3f](https://github.com/ogcio/govie-services-messaging/commit/402fb3fb7834e3897c33fb4e1f42483095f12e2f))
+* **portals:** stop caching route payloads across deploys AB[#48777](https://github.com/ogcio/govie-services-messaging/issues/48777) ([#1246](https://github.com/ogcio/govie-services-messaging/issues/1246)) ([eee8962](https://github.com/ogcio/govie-services-messaging/commit/eee8962abe5911878cfe864c1683f7a549f832d4))
+
+## [0.1.12](https://github.com/ogcio/govie-services-messaging/compare/citizen-portal-v0.1.11...citizen-portal-v0.1.12) (2026-12-14)
+
+
+### Features
+
+* **citizen-portal:** end the Forms session last during global signout AB[#46389](https://github.com/ogcio/govie-services-messaging/issues/46389) ([#1207](https://github.com/ogcio/govie-services-messaging/issues/1207)) ([423981b](https://github.com/ogcio/govie-services-messaging/commit/423981be107e913fb2b59b0d9896d700c2072d22))
+* **citizen-portal:** fix dev PR preview builds and clean up closed previews AB[#48401](https://github.com/ogcio/govie-services-messaging/issues/48401) ([#1235](https://github.com/ogcio/govie-services-messaging/issues/1235)) ([0638896](https://github.com/ogcio/govie-services-messaging/commit/0638896cb1b0820087bed2d7e08f1d5a92585b5a))
+* **citizen-portal:** publish both uat static site variants AB[#48576](https://github.com/ogcio/govie-services-messaging/issues/48576) ([#1237](https://github.com/ogcio/govie-services-messaging/issues/1237)) ([a24a44f](https://github.com/ogcio/govie-services-messaging/commit/a24a44f68129b3dac69c7480934fa43dba55606a))
+* **citizen-portal:** publish the static export to S3 AB[#44811](https://github.com/ogcio/govie-services-messaging/issues/44811) ([#1176](https://github.com/ogcio/govie-services-messaging/issues/1176)) ([91ccc8a](https://github.com/ogcio/govie-services-messaging/commit/91ccc8abda843405b3ec005eee71ff8d07061918))
+* **citizen-portal:** show Approved and Rejected for LEA journeys AB[#44593](https://github.com/ogcio/govie-services-messaging/issues/44593) ([#1209](https://github.com/ogcio/govie-services-messaging/issues/1209)) ([136b307](https://github.com/ogcio/govie-services-messaging/commit/136b307783ceaf2611a0c1aeccacf1b5cc55c394))
+* **citizen-portal:** use the new header on the onboarding page AB[#44666](https://github.com/ogcio/govie-services-messaging/issues/44666) ([#1187](https://github.com/ogcio/govie-services-messaging/issues/1187)) ([55d6347](https://github.com/ogcio/govie-services-messaging/commit/55d63475fc8dd9a5b302998ae5e14b37c87ad681))
+* count link landings from secure notifications AB[#45568](https://github.com/ogcio/govie-services-messaging/issues/45568) ([#1212](https://github.com/ogcio/govie-services-messaging/issues/1212)) ([6349fdc](https://github.com/ogcio/govie-services-messaging/commit/6349fdc4e7051c607cdd1f126970092f9a1b193f))
+
+
+### Bug Fixes
+
+* **citizen-portal:** call portal proxies on the page host AB[#44811](https://github.com/ogcio/govie-services-messaging/issues/44811) ([#1214](https://github.com/ogcio/govie-services-messaging/issues/1214)) ([a494316](https://github.com/ogcio/govie-services-messaging/commit/a494316efdaed828cfe24471e89c0687114b3cea))
+* **citizen-portal:** keep a search when the inbox reloads AB[#46512](https://github.com/ogcio/govie-services-messaging/issues/46512) ([#1203](https://github.com/ogcio/govie-services-messaging/issues/1203)) ([5c366c4](https://github.com/ogcio/govie-services-messaging/commit/5c366c45e217c9b6cccd4a84f76f31c2f8d1991d))
+* **citizen-portal:** keep message actions clear of the header menu AB[#47917](https://github.com/ogcio/govie-services-messaging/issues/47917) ([#1222](https://github.com/ogcio/govie-services-messaging/issues/1222)) ([a72c93f](https://github.com/ogcio/govie-services-messaging/commit/a72c93f140b996b0f0b4b49d9dda0d366efd6742))
+* **citizen-portal:** leave out life events in no category AB[#43550](https://github.com/ogcio/govie-services-messaging/issues/43550) ([#1188](https://github.com/ogcio/govie-services-messaging/issues/1188)) ([09a6419](https://github.com/ogcio/govie-services-messaging/commit/09a64198e1be1064d24e6a43938bce2e384c1d53))
+* **citizen-portal:** onboarding lang switch shows wrong language AB[#47854](https://github.com/ogcio/govie-services-messaging/issues/47854) ([#1220](https://github.com/ogcio/govie-services-messaging/issues/1220)) ([8769b76](https://github.com/ogcio/govie-services-messaging/commit/8769b766a059f2614c176e12fa74f3c6c10e1733))
+* **deps:** update all non-major dependencies ([#1191](https://github.com/ogcio/govie-services-messaging/issues/1191)) ([e0e8619](https://github.com/ogcio/govie-services-messaging/commit/e0e8619d5e23536288bb8deaa53355342e535743))
+* improve e2e test data cleanup AB[#48173](https://github.com/ogcio/govie-services-messaging/issues/48173) ([#1240](https://github.com/ogcio/govie-services-messaging/issues/1240)) ([c7fd4b4](https://github.com/ogcio/govie-services-messaging/commit/c7fd4b41a45d5fc457b9010dfc961afaf1d0804e))
+* keep new-tab links in secure messages AB[#46565](https://github.com/ogcio/govie-services-messaging/issues/46565) ([#1206](https://github.com/ogcio/govie-services-messaging/issues/1206)) ([808973c](https://github.com/ogcio/govie-services-messaging/commit/808973c8e47e9e4b2621a836d9d5658807cbbe44))
+* onboarding mobile menu AB[#48256](https://github.com/ogcio/govie-services-messaging/issues/48256) ([#1238](https://github.com/ogcio/govie-services-messaging/issues/1238)) ([d31cc2f](https://github.com/ogcio/govie-services-messaging/commit/d31cc2f2ebf8e45bdc0268da5a2efd4d88c7eb16))
+* update all non-major dependencies ([#1216](https://github.com/ogcio/govie-services-messaging/issues/1216)) ([9e0826f](https://github.com/ogcio/govie-services-messaging/commit/9e0826f0fe55dd2358e1d845de6d26b8da898e64))
+* update all non-major dependencies ([#1232](https://github.com/ogcio/govie-services-messaging/issues/1232)) ([d74e02f](https://github.com/ogcio/govie-services-messaging/commit/d74e02f3136220e16ae73262522988882c8d54c5))
+* update all non-major dependencies ([#1241](https://github.com/ogcio/govie-services-messaging/issues/1241)) ([0d9dc12](https://github.com/ogcio/govie-services-messaging/commit/0d9dc129c3355eb1810afa453a15b7d700220668))
+* update opentelemetry ([#1233](https://github.com/ogcio/govie-services-messaging/issues/1233)) ([d0cef06](https://github.com/ogcio/govie-services-messaging/commit/d0cef069afbe133f917dd80c745558e49bd0f0ce))
+* update screenshots AB[#46508](https://github.com/ogcio/govie-services-messaging/issues/46508) ([#1213](https://github.com/ogcio/govie-services-messaging/issues/1213)) ([1f14a88](https://github.com/ogcio/govie-services-messaging/commit/1f14a885628e3279378fb577237d5d620d68fa5f))
+
+
+### Miscellaneous Chores
+
+* **citizen-portal:** refresh the UAT discovery content AB[#43541](https://github.com/ogcio/govie-services-messaging/issues/43541) ([#1185](https://github.com/ogcio/govie-services-messaging/issues/1185)) ([1e45340](https://github.com/ogcio/govie-services-messaging/commit/1e453402cd7714e11b0752f441b6e6254121aff5))
+* **citizen-portal:** refresh the UAT discovery content AB[#44593](https://github.com/ogcio/govie-services-messaging/issues/44593) ([#1208](https://github.com/ogcio/govie-services-messaging/issues/1208)) ([e85c31f](https://github.com/ogcio/govie-services-messaging/commit/e85c31f4fe43ac5fa130dc0786c580155a36b5db))
+* **deps:** update dependency @testing-library/jest-dom to v8 ([#1192](https://github.com/ogcio/govie-services-messaging/issues/1192)) ([7d2e2b1](https://github.com/ogcio/govie-services-messaging/commit/7d2e2b1828adeafe880709e82cdaff8a83792eb7))
+* keep evidence when a smoke test fails AB[#48690](https://github.com/ogcio/govie-services-messaging/issues/48690) ([#1243](https://github.com/ogcio/govie-services-messaging/issues/1243)) ([1884b91](https://github.com/ogcio/govie-services-messaging/commit/1884b918983bed1ce3747aa10ab0e4ee0049f071))
+
 ## [0.1.11](https://github.com/ogcio/govie-services-messaging/compare/citizen-portal-v0.1.10...citizen-portal-v0.1.11) (2026-11-19)
 
 

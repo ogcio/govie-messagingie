@@ -137,7 +137,7 @@ services:
   # scripts/dev/seed-local-logto.mjs for a wrapper that does it.
   logto:
     container_name: citizen-portal-logto
-    image: svhd/logto:1.46.0
+    image: svhd/logto:1.47.0
     depends_on:
       postgres:
         condition: service_healthy

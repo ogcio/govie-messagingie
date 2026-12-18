@@ -86,16 +86,6 @@ const auditCases: AuditCase[] = [
     },
   },
   {
-    title: "discovery child starting school",
-    auditUrl: `${DASHBOARD_URL}/en/discovery/child-starting-school`,
-    reportName: "lighthouse-discovery-child-starting-school",
-    citizen: users.citizen1.email,
-    prepare: async (page) => {
-      await page.goto(`${DASHBOARD_URL}/en/discovery/child-starting-school`)
-      await expect(page.locator("main")).toBeVisible()
-    },
-  },
-  {
     title: "profile",
     auditUrl: `${PROFILE_URL}/en/my-profile`,
     reportName: "lighthouse-profile",

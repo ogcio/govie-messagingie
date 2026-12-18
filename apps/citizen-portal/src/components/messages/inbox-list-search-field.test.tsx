@@ -59,6 +59,34 @@ describe("InboxListSearchField", () => {
     )
   })
 
+  it("hands the search to Next as a new history entry, not Next's own state", () => {
+    const native = window.history.replaceState.bind(window.history)
+    const adopted: string[] = []
+    native({ __NA: true }, "", "/en/messages?page=4")
+    window.history.replaceState = (data, title, url) => {
+      const state = data as { __NA?: boolean } | null
+      // Next ignores a write whose state already carries its marker, then
+      // later restores the previous URL.
+      if (state?.__NA) {
+        native(data, title ?? "", url)
+        return
+      }
+      if (typeof url === "string") adopted.push(url)
+      native(data, title ?? "", url)
+    }
+
+    try {
+      render(<InboxListSearchField />)
+      const input = screen.getByRole("textbox", { name: "button.search" })
+      fireEvent.change(input, { target: { value: "tax return" } })
+      fireEvent.keyDown(input, { key: "Enter" })
+
+      expect(adopted.at(-1)).toBe("/en/messages?search=tax+return")
+    } finally {
+      window.history.replaceState = native
+    }
+  })
+
   it("syncs its value when URL search state changes", () => {
     searchParams = new URLSearchParams("search=first")
     const { rerender } = render(<InboxListSearchField />)

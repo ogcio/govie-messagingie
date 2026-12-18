@@ -1,5 +1,33 @@
 # Changelog
 
+## [0.1.8](https://github.com/ogcio/govie-services-messaging/compare/public-servant-portal-v0.1.7...public-servant-portal-v0.1.8) (2026-12-18)
+
+
+### Bug Fixes
+
+* **portals:** stop caching route payloads across deploys AB[#48777](https://github.com/ogcio/govie-services-messaging/issues/48777) ([#1246](https://github.com/ogcio/govie-services-messaging/issues/1246)) ([eee8962](https://github.com/ogcio/govie-services-messaging/commit/eee8962abe5911878cfe864c1683f7a549f832d4))
+
+## [0.1.7](https://github.com/ogcio/govie-services-messaging/compare/public-servant-portal-v0.1.6...public-servant-portal-v0.1.7) (2026-12-14)
+
+
+### Features
+
+* **public-servant-portal:** serve the export from the page host and publish to S3 AB[#48034](https://github.com/ogcio/govie-services-messaging/issues/48034) ([#1223](https://github.com/ogcio/govie-services-messaging/issues/1223)) ([2e2ad6c](https://github.com/ogcio/govie-services-messaging/commit/2e2ad6c87331b97350efe16a23d61c4adc26695a))
+
+
+### Bug Fixes
+
+* **deps:** update all non-major dependencies ([#1191](https://github.com/ogcio/govie-services-messaging/issues/1191)) ([e0e8619](https://github.com/ogcio/govie-services-messaging/commit/e0e8619d5e23536288bb8deaa53355342e535743))
+* update all non-major dependencies ([#1216](https://github.com/ogcio/govie-services-messaging/issues/1216)) ([9e0826f](https://github.com/ogcio/govie-services-messaging/commit/9e0826f0fe55dd2358e1d845de6d26b8da898e64))
+* update all non-major dependencies ([#1232](https://github.com/ogcio/govie-services-messaging/issues/1232)) ([d74e02f](https://github.com/ogcio/govie-services-messaging/commit/d74e02f3136220e16ae73262522988882c8d54c5))
+* update all non-major dependencies ([#1241](https://github.com/ogcio/govie-services-messaging/issues/1241)) ([0d9dc12](https://github.com/ogcio/govie-services-messaging/commit/0d9dc129c3355eb1810afa453a15b7d700220668))
+* update opentelemetry ([#1233](https://github.com/ogcio/govie-services-messaging/issues/1233)) ([d0cef06](https://github.com/ogcio/govie-services-messaging/commit/d0cef069afbe133f917dd80c745558e49bd0f0ce))
+
+
+### Miscellaneous Chores
+
+* **deps:** update dependency @testing-library/jest-dom to v8 ([#1192](https://github.com/ogcio/govie-services-messaging/issues/1192)) ([7d2e2b1](https://github.com/ogcio/govie-services-messaging/commit/7d2e2b1828adeafe880709e82cdaff8a83792eb7))
+
 ## [0.1.6](https://github.com/ogcio/govie-services-messaging/compare/public-servant-portal-v0.1.5...public-servant-portal-v0.1.6) (2026-11-19)
 
 

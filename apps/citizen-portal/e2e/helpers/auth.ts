@@ -34,4 +34,7 @@ export async function authenticateUser(page: Page) {
   // Wait for the redirect chain to complete and return to messaging app
   await page.waitForURL(`${urls.admin}/en/**`)
   await expect(page).toHaveURL(`${urls.admin}/en/send-a-message`)
+  await expect(
+    page.getByRole("heading", { name: "Send a message" }),
+  ).toBeVisible()
 }

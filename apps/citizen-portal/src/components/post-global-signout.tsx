@@ -4,12 +4,15 @@ import { getEnv } from "@citizen-portal/shared"
 import { useEffect, useRef } from "react"
 import { CssSpinner } from "@/components/css-spinner"
 import { env } from "@/env/env.client"
+import { isFormsIntegrationEnabled } from "@/lib/feature-config"
 import { getTrustedRedirectOrigins } from "@/util/trusted-redirect-origins"
 import { getValidReturnUrl } from "@/util/valid-return-url"
 
 const POST_GLOBAL_SIGNOUT_COOKIE = "postGlobalSignoutUrl"
 const POST_GLOBAL_SIGNOUT_MYGOVID_COOKIE = "postGlobalSignoutMyGovId"
 const POST_GLOBAL_SIGNOUT_PATH = "/post-global-signout"
+const FORMS_SIGNED_OUT_MARKER = "formsSignedOut"
+const FORMS_HEALTH_TIMEOUT_MS = 3_000
 
 function readCookie(name: string): string | null {
   const prefix = `${name}=`
@@ -46,6 +49,42 @@ function buildMyGovIdEndSessionUrl(
   return url.toString()
 }
 
+function formsReturnUrl(): string {
+  const url = new URL(POST_GLOBAL_SIGNOUT_PATH, window.location.origin)
+  url.searchParams.set(FORMS_SIGNED_OUT_MARKER, "1")
+  return url.toString()
+}
+
+function formsApplicationSignoutUrl(): string {
+  const url = new URL("/api/application-signout", env.NEXT_PUBLIC_FORMS_URL)
+  url.searchParams.set("returnUrl", formsReturnUrl())
+  return url.toString()
+}
+
+// A cross-site health check cannot read the status. Reaching Forms at all
+// counts as reachable; a rejection or a timeout means skip it.
+async function formsIsReachable(): Promise<boolean> {
+  try {
+    await fetch(new URL("/api/health", env.NEXT_PUBLIC_FORMS_URL), {
+      mode: "no-cors",
+      signal: AbortSignal.timeout(FORMS_HEALTH_TIMEOUT_MS),
+    })
+    return true
+  } catch {
+    return false
+  }
+}
+
+function finishAtDestination() {
+  const destination =
+    getValidReturnUrl(
+      readCookie(POST_GLOBAL_SIGNOUT_COOKIE),
+      getTrustedRedirectOrigins(getEnv().hosts),
+    ) ?? env.NEXT_PUBLIC_BASE_URL
+  clearCookie(POST_GLOBAL_SIGNOUT_COOKIE)
+  window.location.replace(destination)
+}
+
 export function PostGlobalSignout() {
   const startedRef = useRef(false)
 
@@ -75,13 +114,23 @@ export function PostGlobalSignout() {
       return
     }
 
-    const destination =
-      getValidReturnUrl(
-        readCookie(POST_GLOBAL_SIGNOUT_COOKIE),
-        getTrustedRedirectOrigins(getEnv().hosts),
-      ) ?? env.NEXT_PUBLIC_BASE_URL
-    clearCookie(POST_GLOBAL_SIGNOUT_COOKIE)
-    window.location.replace(destination)
+    const alreadyReturnedFromForms =
+      new URLSearchParams(window.location.search).get(
+        FORMS_SIGNED_OUT_MARKER,
+      ) === "1"
+
+    if (!isFormsIntegrationEnabled() || alreadyReturnedFromForms) {
+      finishAtDestination()
+      return
+    }
+
+    void formsIsReachable().then((reachable) => {
+      if (reachable) {
+        window.location.replace(formsApplicationSignoutUrl())
+        return
+      }
+      finishAtDestination()
+    })
   }, [])
 
   return (

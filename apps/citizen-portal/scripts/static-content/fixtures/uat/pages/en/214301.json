@@ -1,0 +1,124 @@
+{
+  "id": 214301,
+  "meta": {
+    "type": "life_events.LifeEventPage",
+    "locale": "en",
+    "alias_of": null,
+    "detail_url": "https://govie-api-information-mediator-uat.apps.non-prod-02.3zuw.p1.openshiftapps.com/v2/pages/214301/",
+    "html_url": "https://www.uat.beta.gov.ie/en/life-events/child-starting-school-demo/",
+    "slug": "child-starting-school-demo",
+    "show_in_menus": true,
+    "seo_title": "",
+    "search_description": "",
+    "first_published_at": "2026-11-18T10:30:00Z",
+    "parent": {
+      "id": 207788,
+      "meta": {
+        "type": "life_events.LifeEventsLandingPage",
+        "detail_url": "https://govie-api-information-mediator-uat.apps.non-prod-02.3zuw.p1.openshiftapps.com/v2/pages/207788/",
+        "html_url": null
+      },
+      "title": "Life Events"
+    }
+  },
+  "title": "Child starting school",
+  "highlighted": false,
+  "category": "Education & Learning",
+  "body": [
+    {
+      "type": "paragraph",
+      "value": "<p data-block-key=\"yj8gd\">Enrolling a child in primary school, the supports available, and what to do if you do not get a place. Most families start this in the year before their child starts school.</p>",
+      "id": "6c46be36-7bef-4aba-a163-508cf72ce6d7"
+    }
+  ],
+  "services": [
+    {
+      "type": "service",
+      "value": {
+        "link": [
+          {
+            "type": "internal_link",
+            "value": {
+              "page": 214393,
+              "link_text": "Apply for a school place",
+              "url": "https://www.uat.beta.gov.ie/en/life-events/apply-for-a-school-place/",
+              "api_url": "https://govie-api-information-mediator-uat.apps.non-prod-02.3zuw.p1.openshiftapps.com/v2/pages/214393/"
+            },
+            "id": "1b49223f-3799-4b61-bbef-3d99b3b0cd06"
+          }
+        ],
+        "description": "Apply for a primary school place in one of the three pilot regions."
+      },
+      "id": "5b8feb29-1c49-43e2-bac7-88f93918a491"
+    },
+    {
+      "type": "service",
+      "value": {
+        "link": [
+          {
+            "type": "external_link",
+            "value": {
+              "link_url": "https://www.gov.ie/en/department-of-education/services/school-transport/",
+              "link_text": "Apply for school transport"
+            },
+            "id": "47165933-46f8-4c87-9577-add3c0ad5e64"
+          }
+        ],
+        "description": "Bus transport to the nearest school your child is eligible for."
+      },
+      "id": "e1102a76-b589-4ba8-8a6b-e7b758266337"
+    },
+    {
+      "type": "service",
+      "value": {
+        "link": [
+          {
+            "type": "external_link",
+            "value": {
+              "link_url": "https://www.gov.ie/en/department-of-social-protection/services/back-to-school-clothing-and-footwear-allowance/",
+              "link_text": "Back to School Clothing and Footwear Allowance"
+            },
+            "id": "79d51ce4-2616-45f0-86ed-5739100b6769"
+          }
+        ],
+        "description": "A payment towards uniforms and shoes for the school year."
+      },
+      "id": "74104d9a-2fc0-49df-a734-5a2fa24b397a"
+    },
+    {
+      "type": "service",
+      "value": {
+        "link": [
+          {
+            "type": "external_link",
+            "value": {
+              "link_url": "https://www.gov.ie/en/department-of-education/services/special-education-support-service/",
+              "link_text": "Support services for special education needs"
+            },
+            "id": "288c6427-30f1-4e77-8f31-8d9fa40d9c0a"
+          }
+        ],
+        "description": "Arrange support before your child starts school."
+      },
+      "id": "73f2426d-64f2-477c-a2b0-ff73bfe54472"
+    },
+    {
+      "type": "service",
+      "value": {
+        "link": [
+          {
+            "type": "external_link",
+            "value": {
+              "link_url": "https://www.gov.ie/en/department-of-education/services/appeal-against-permanent-exclusion-suspension-or-refusal-to-enrol/",
+              "link_text": "Appeal a refusal of admission"
+            },
+            "id": "098d07eb-ce84-454d-927d-edfe61601a0b"
+          }
+        ],
+        "description": "Appeal process if a school has refused your child under Section 29."
+      },
+      "id": "6a0d88af-e299-4ec9-bf53-b14bf5b1365b"
+    }
+  ],
+  "guidance": []
+}

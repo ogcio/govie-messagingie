@@ -59,7 +59,14 @@ test.describe("Admin Visual Regression", () => {
   })
 
   test("admin message templates page visual snapshot @visual", async () => {
-    await page.goto(`${ADMIN_URL}/en/message-templates`)
+    await navigateAndVerifyHeading(
+      page,
+      `${ADMIN_URL}/en/message-templates`,
+      "Message templates",
+    )
+    // The table renders with a spinner row until the templates have loaded.
+    await expect(page.locator("table")).toBeVisible()
+    await expect(page.locator(".gi-table-loading")).toHaveCount(0)
     await expect(page).toHaveScreenshot("admin-message-templates.png", {
       mask: [await page.locator("table")],
       maskColor: "white",
@@ -82,7 +89,15 @@ test.describe("Admin Visual Regression", () => {
   })
 
   test("admin help page visual snapshot @visual", async () => {
-    await page.goto(`${ADMIN_URL}/en/help`)
+    await navigateAndVerifyHeading(
+      page,
+      `${ADMIN_URL}/en/help`,
+      "Welcome to MessagingIE",
+    )
+    // Last element of the page: the full-page shot is complete once it shows.
+    await expect(
+      page.getByRole("link", { name: /take me to Send a message/ }),
+    ).toBeVisible()
     await expect(page).toHaveScreenshot("admin-help.png", {
       fullPage: true,
       maxDiffPixelRatio: maxDiff,

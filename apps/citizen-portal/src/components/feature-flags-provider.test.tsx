@@ -9,6 +9,7 @@ const unleash = vi.hoisted(() => ({
     "export-user": false,
     "submission-linking": true,
   } as Record<string, boolean>,
+  url: undefined as string | undefined,
 }))
 const fallback = vi.hoisted(() => ({
   isFlagsReady: true,
@@ -23,9 +24,16 @@ const env = vi.hoisted(() => ({
 }))
 
 vi.mock("@unleash/proxy-client-react", () => ({
-  FlagProvider: ({ children }: { children: React.ReactNode }) => (
-    <>{children}</>
-  ),
+  FlagProvider: ({
+    config,
+    children,
+  }: {
+    config?: { url?: string }
+    children: React.ReactNode
+  }) => {
+    unleash.url = config?.url
+    return <>{children}</>
+  },
   useFlag: (name: string) => unleash.flags[name] ?? false,
   useUnleashContext: () => () => {},
 }))
@@ -63,6 +71,28 @@ const renderProbe = () =>
       <Probe />
     </FeatureFlagsProvider>,
   )
+
+describe("FeatureFlagsProvider — proxy host", () => {
+  beforeEach(() => {
+    env.NEXT_PUBLIC_UNLEASH_URL = "https://messaging.test/_next/ff/api/frontend"
+    env.NEXT_PUBLIC_UNLEASH_CLIENT_KEY = "client-key"
+    vi.stubGlobal("location", {
+      ...window.location,
+      origin: "https://profile.test",
+    })
+  })
+
+  it("calls the feature-flags proxy on the host that served the page", () => {
+    renderProbe()
+    expect(unleash.url).toBe("https://profile.test/_next/ff/api/frontend")
+  })
+
+  it("leaves an external feature-flags address unchanged", () => {
+    env.NEXT_PUBLIC_UNLEASH_URL = "http://unleash.test/api/frontend"
+    renderProbe()
+    expect(unleash.url).toBe("http://unleash.test/api/frontend")
+  })
+})
 
 describe("FeatureFlagsProvider — submission-linking", () => {
   beforeEach(() => {

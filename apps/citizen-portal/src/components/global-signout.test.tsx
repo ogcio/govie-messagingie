@@ -175,7 +175,7 @@ describe("GlobalSignout (iframe fan-out)", () => {
     // Apps with their own session cookies are still cleared per-origin.
     expect(srcs).toContain("https://payments.uat.test/application-signout")
     expect(srcs).toContain("https://journey.uat.test/application-signout")
-    expect(srcs).toContain("https://forms.uat.test/api/application-signout")
+    expect(srcs).not.toContain("https://forms.uat.test/api/application-signout")
     // The single shared SAG session is wiped once.
     expect(srcs).toContain("https://sag.uat.test/auth/clear-session")
 
@@ -205,6 +205,6 @@ describe("GlobalSignout (iframe fan-out)", () => {
     // Independent apps are cleared for everyone.
     expect(srcs).toContain("https://payments.uat.test/application-signout")
     expect(srcs).toContain("https://journey.uat.test/application-signout")
-    expect(srcs).toContain("https://forms.uat.test/api/application-signout")
+    expect(srcs).not.toContain("https://forms.uat.test/api/application-signout")
   })
 })

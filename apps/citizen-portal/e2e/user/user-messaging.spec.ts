@@ -41,9 +41,11 @@ test.describe("User Messages page", () => {
   test("a user can open a message @smoke @regression", async () => {
     await page.goto("/en/messages")
     await page.getByTestId(`${ROW_LINK}${messageId}`).click()
+    // The detail view shows a spinner and no heading until the message
+    // fetch returns. A cold fetch on dev can outlast the 25s default.
     await expect(
       page.getByRole("heading", { name: MESSAGE_SUBJECT }),
-    ).toBeVisible()
+    ).toBeVisible({ timeout: 60_000 })
     await expect(page.getByText("Test rich text")).toBeVisible()
   })
 

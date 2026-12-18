@@ -62,12 +62,12 @@ function checkCategories(tree: ContentTree, issues: IssueCollector): void {
 
   for (const page of tree.lifeEvents) {
     const categories = membership.get(page.en.id) ?? []
-    if (categories.length !== 1) {
+    if (categories.length > 1) {
       issues.error({
         document: describePage(page.en),
         path: "",
         rule: "life-event-category-count",
-        message: `is in ${categories.length} categories${categories.length ? ` (${categories.join(", ")})` : ""}; it must be in exactly one`,
+        message: `is in ${categories.length} categories (${categories.join(", ")}); it must be in one`,
       })
     }
   }

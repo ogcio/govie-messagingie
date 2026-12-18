@@ -1,5 +1,6 @@
 import { render, screen, within } from "@testing-library/react"
 import { beforeEach, describe, expect, it, vi } from "vitest"
+import { LeaJourneysProvider } from "@/components/submissions/application-status"
 import { SubmissionListTable } from "@/components/submissions/submission-list-table"
 import type { Submission } from "@/types"
 
@@ -34,6 +35,9 @@ vi.mock("next-intl", () => ({
         },
         "submissions.status": {
           completed: "Completed",
+          cancelled: "Cancelled",
+          approved: "Approved",
+          rejected: "Rejected",
         },
         "home.table": {
           rowsPerPage: "Rows per page",
@@ -115,6 +119,56 @@ describe("SubmissionListTable", () => {
     ).toHaveAttribute("href", "/en/my-submissions?id=SCH-2025-073296")
     expect(item).toHaveTextContent("Last update 18/01/2026")
   })
+
+  it.each([
+    ["completed", "Approved", "gi-tag-success"],
+    ["cancelled", "Rejected", "gi-tag-error"],
+  ] as const)(
+    "shows an LEA journey's %s application as %s in the table and on mobile",
+    (status, label, tagClass) => {
+      render(
+        <LeaJourneysProvider journeyIds={[SUBMISSION.journeyId]}>
+          <SubmissionListTable
+            submissions={[{ ...SUBMISSION, status }]}
+            isLoading={false}
+            totalPages={1}
+            pageSize={10}
+            onPageSizeChange={onPageSizeChange}
+          />
+        </LeaJourneysProvider>,
+      )
+
+      const tags = screen.getAllByText(label)
+      expect(tags).toHaveLength(2)
+      for (const tag of tags) {
+        expect(tag.closest(".gi-tag")).toHaveClass(tagClass)
+      }
+    },
+  )
+
+  it.each([
+    ["completed", "Completed"],
+    ["cancelled", "Cancelled"],
+  ] as const)(
+    "shows another journey's %s application as a neutral %s",
+    (status, label) => {
+      render(
+        <LeaJourneysProvider journeyIds={["another-journey"]}>
+          <SubmissionListTable
+            submissions={[{ ...SUBMISSION, status }]}
+            isLoading={false}
+            totalPages={1}
+            pageSize={10}
+            onPageSizeChange={onPageSizeChange}
+          />
+        </LeaJourneysProvider>,
+      )
+
+      for (const tag of screen.getAllByText(label)) {
+        expect(tag.closest(".gi-tag")).toHaveClass("gi-tag-default")
+      }
+    },
+  )
 
   it("shows skeleton rows under the table header while loading", () => {
     render(

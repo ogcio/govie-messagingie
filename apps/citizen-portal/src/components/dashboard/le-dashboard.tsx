@@ -16,9 +16,9 @@ import { LeCardSkeleton } from "@/components/le-card/le-card-skeleton"
 import { hasMaterialSymbol } from "@/components/load-material-symbols"
 import { AppLink } from "@/components/navigation/app-link"
 import { PublicName } from "@/components/public-name"
+import { useApplicationStatus } from "@/components/submissions/application-status"
 import { pickLocalized } from "@/components/submissions/localized"
 import { JOURNEY_SUBMISSIONS_MIN_LIMIT } from "@/components/submissions/pagination-utils"
-import { tagTypeForStatus } from "@/components/submissions/submission-status-tag"
 import { useSubmissionsList } from "@/components/submissions/use-submissions"
 import { LANG_GA } from "@/const"
 import { ANALYTICS } from "@/const/analytics"
@@ -94,6 +94,7 @@ function ApplicationCard({
 }) {
   const t = useTranslations("dashboard.leCards.card")
   const tStatus = useTranslations("submissions.status")
+  const status = useApplicationStatus(submission)
   const locale = useLocale()
   const crossZone = useCrossZoneLink()
   const { data: organisation } = useGatewayFetch<Organisation>(
@@ -121,8 +122,8 @@ function ApplicationCard({
       })}
       header={{
         tag: {
-          text: tStatus(submission.status),
-          type: tagTypeForStatus(submission.status),
+          text: tStatus(status.label),
+          type: status.type,
         },
         icon: UNCATEGORISED_ICON,
       }}

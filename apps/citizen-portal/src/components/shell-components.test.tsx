@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from "@testing-library/react"
+import { fireEvent, render, screen, within } from "@testing-library/react"
 import type { ReactNode } from "react"
 import { beforeEach, describe, expect, it, vi } from "vitest"
 import { clearNavSnapshot, readNavName } from "@/util/nav-snapshot"
@@ -49,6 +49,41 @@ vi.mock("@ogcio/design-system-react", () => {
       children: ReactNode
     }) => <a href={href}>{children}</a>,
     HeaderMenuItemSlot: Pass,
+    HeaderPrimaryMenu: Pass,
+    HeaderMenuItemButton: ({
+      children,
+      onClick,
+      showItemMode,
+    }: {
+      children: ReactNode
+      onClick?: () => void
+      showItemMode?: string
+    }) => (
+      <button
+        type='button'
+        onClick={onClick}
+        data-show-item-mode={showItemMode}
+      >
+        {children}
+      </button>
+    ),
+    Icon: () => null,
+    Heading: ({ children }: { children?: ReactNode }) => <h2>{children}</h2>,
+    DrawerWrapper: ({
+      children,
+      isOpen,
+    }: {
+      children?: ReactNode
+      isOpen?: boolean
+    }) => (
+      <div data-testid='drawer' hidden={!isOpen}>
+        {children}
+      </div>
+    ),
+    DrawerBody: Pass,
+    ListItem: ({ href, label }: { href: string; label: string }) => (
+      <a href={href}>{label}</a>
+    ),
   }
 })
 
@@ -110,7 +145,8 @@ vi.mock("@/components/navigation/page-header", () => ({
 vi.mock("@/hooks/use-active-locale", () => ({
   useActiveLocale: () => locale,
 }))
-vi.mock("@/lib/feature-config", () => ({ isLeaEnabled: () => true }))
+const flags = vi.hoisted(() => ({ lea: true }))
+vi.mock("@/lib/feature-config", () => ({ isLeaEnabled: () => flags.lea }))
 vi.mock("@/lib/zone-config", () => ({
   ZONE_CONFIG: {
     messages: { rootPath: "/messages", sagAppName: "messaging" },
@@ -129,6 +165,7 @@ vi.mock("@/util/locale-switch-href", () => ({
 describe("shell components", () => {
   beforeEach(() => {
     clearNavSnapshot()
+    flags.lea = true
   })
 
   it("renders authenticated loading chrome", () => {
@@ -147,9 +184,33 @@ describe("shell components", () => {
     document.cookie = "citizen_portal_nav_name=Andrew%20Parker"
     render(<ShellLoadingChrome zone='dashboard' />)
 
-    expect(screen.getByText(/Andrew Parker/)).toBeInTheDocument()
+    expect(screen.getByTitle("Andrew Parker")).toBeVisible()
     fireEvent.click(screen.getByRole("button", { name: "nav:logout" }))
     expect(readNavName()).toBeNull()
+  })
+
+  it("offers Logout and the language switch from a narrow-screen Menu", () => {
+    render(<ShellLoadingChrome zone='messages' />)
+
+    const menu = screen.getByRole("button", { name: "nav:menu" })
+    expect(menu).toHaveAttribute("data-show-item-mode", "mobile-only")
+    fireEvent.click(menu)
+
+    const drawer = within(screen.getByTestId("drawer"))
+    expect(
+      drawer.getByRole("link", { name: "nav:language.irish" }),
+    ).toBeVisible()
+    expect(drawer.getByRole("button", { name: "nav:logout" })).toBeVisible()
+  })
+
+  it("shows the Menu at every width with LEA off, like the page header", () => {
+    flags.lea = false
+    render(<ShellLoadingChrome zone='messages' />)
+
+    expect(screen.getByRole("button", { name: "nav:menu" })).toHaveAttribute(
+      "data-show-item-mode",
+      "always",
+    )
   })
 
   it("renders public content with public-only footer options", () => {

@@ -44,6 +44,7 @@ import { ConsentBanner } from "@/components/consent-banner"
 import { FeatureFlagsProvider } from "@/components/feature-flags-provider"
 import { ApplicationFooter } from "@/components/layout/application-footer"
 import { AppMainContent } from "@/components/layout/containers"
+import { LinkedAccountConsentNotice } from "@/components/linked-account-consent-notice"
 import { LoadMaterialSymbols } from "@/components/load-material-symbols"
 import { AppSideNav } from "@/components/navigation/app-side-nav"
 import { PageHeader } from "@/components/navigation/page-header"
@@ -54,6 +55,7 @@ import { ANALYTICS } from "@/const/analytics"
 import { TRACE_MESSAGES } from "@/const/traces"
 import { env } from "@/env/env.client"
 import { useIdleMount } from "@/hooks/use-idle-mount"
+import { useLinkedAccount } from "@/hooks/use-linked-account"
 import { useTrack } from "@/hooks/use-track"
 import { useRouter } from "@/i18n/navigation"
 import { ZONE_CONFIG } from "@/lib/zone-config"
@@ -326,12 +328,15 @@ export function ConsentFlow({
   children: ReactNode
 }) {
   const track = useTrack()
+  const { resolved, isLinked } = useLinkedAccount()
 
   return (
     <ConsentProvider
       subject={MESSAGING_CONSENT_SUBJECT}
       locale={locale}
       isPublicServant={false}
+      // A linked account cannot record consent: it sees a sign-in notice instead.
+      isConsentEnabled={resolved && !isLinked}
       onLocaleChange={onLocaleChange}
       languageSwitcher={LANGUAGE_SWITCHER}
       events={{
@@ -363,6 +368,7 @@ export function ConsentFlow({
       >
         {children}
       </AnnouncementsFlow>
+      {isLinked ? <LinkedAccountConsentNotice locale={locale} /> : null}
     </ConsentProvider>
   )
 }

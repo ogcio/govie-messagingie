@@ -350,6 +350,19 @@ describe("Message Service", () => {
         ),
         expected: "<p>Hello</p>",
       },
+      {
+        name: "a new-tab link",
+        input:
+          '<a href="https://forms.example/download" target="_blank" rel="opener">Download</a>',
+        expected:
+          '<a href="https://forms.example/download" target="_blank" rel="noopener noreferrer">Download</a>',
+      },
+      {
+        name: "a link target that is not a new tab",
+        input:
+          '<a href="https://forms.example/download" target="_top" rel="nofollow">Download</a>',
+        expected: '<a href="https://forms.example/download">Download</a>',
+      },
     ])(
       "sanitizes $name before storing rich text",
       async ({ input, expected }) => {

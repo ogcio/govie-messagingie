@@ -1,5 +1,24 @@
 # Changelog
 
+## [1.4.1](https://github.com/ogcio/govie-services-messaging/compare/upload-api-v1.4.0...upload-api-v1.4.1) (2026-12-14)
+
+
+### Bug Fixes
+
+* **deps:** update all non-major dependencies ([#1191](https://github.com/ogcio/govie-services-messaging/issues/1191)) ([e0e8619](https://github.com/ogcio/govie-services-messaging/commit/e0e8619d5e23536288bb8deaa53355342e535743))
+* **deps:** update dependency @ogcio/o11y-sdk-node to v0.15.1 ([#1190](https://github.com/ogcio/govie-services-messaging/issues/1190)) ([055feae](https://github.com/ogcio/govie-services-messaging/commit/055feaea6f68c36554b39214a30a68d431a52d2f))
+* handle closed database connection AB[#47445](https://github.com/ogcio/govie-services-messaging/issues/47445) ([#1221](https://github.com/ogcio/govie-services-messaging/issues/1221)) ([52fd77d](https://github.com/ogcio/govie-services-messaging/commit/52fd77d28c9c26492bb4f7661243590ccbdc8cf4))
+* update all non-major dependencies ([#1216](https://github.com/ogcio/govie-services-messaging/issues/1216)) ([9e0826f](https://github.com/ogcio/govie-services-messaging/commit/9e0826f0fe55dd2358e1d845de6d26b8da898e64))
+* update all non-major dependencies ([#1232](https://github.com/ogcio/govie-services-messaging/issues/1232)) ([d74e02f](https://github.com/ogcio/govie-services-messaging/commit/d74e02f3136220e16ae73262522988882c8d54c5))
+* update all non-major dependencies ([#1241](https://github.com/ogcio/govie-services-messaging/issues/1241)) ([0d9dc12](https://github.com/ogcio/govie-services-messaging/commit/0d9dc129c3355eb1810afa453a15b7d700220668))
+* update dependency @ogcio/o11y-sdk-node to v0.15.2 ([#1215](https://github.com/ogcio/govie-services-messaging/issues/1215)) ([73843fe](https://github.com/ogcio/govie-services-messaging/commit/73843fec2be6cd08f767dac19ee885bcf802d68f))
+* update opentelemetry ([#1233](https://github.com/ogcio/govie-services-messaging/issues/1233)) ([d0cef06](https://github.com/ogcio/govie-services-messaging/commit/d0cef069afbe133f917dd80c745558e49bd0f0ce))
+
+
+### Miscellaneous Chores
+
+* format OpenAPI definitions after startup writes them AB[#46367](https://github.com/ogcio/govie-services-messaging/issues/46367) ([#1181](https://github.com/ogcio/govie-services-messaging/issues/1181)) ([2c86fd2](https://github.com/ogcio/govie-services-messaging/commit/2c86fd263df45645caa7df599bb91d4e9ba2f765))
+
 ## [1.4.0](https://github.com/ogcio/govie-services-messaging/compare/upload-api-v1.3.2...upload-api-v1.4.0) (2026-11-17)
 
 

@@ -1,5 +1,8 @@
 import type { ReactNode } from "react"
 import { ClientShell } from "@/components/client-shell"
+import { LeaJourneysProvider } from "@/components/submissions/application-status"
+import { getDiscovery, getLeaJourneyIds } from "@/lib/discovery"
+import { isLeaEnabled } from "@/lib/feature-config"
 
 /**
  * (authenticated)/ — auth-gated route group.
@@ -21,5 +24,14 @@ export default function AuthenticatedLayout({
 }: {
   children: ReactNode
 }) {
-  return <ClientShell>{children}</ClientShell>
+  // Read at build time. Journeys are linked by ID, the same in both
+  // locales, so the English content is enough.
+  const leaJourneyIds = isLeaEnabled()
+    ? getLeaJourneyIds(getDiscovery("en"))
+    : []
+  return (
+    <LeaJourneysProvider journeyIds={leaJourneyIds}>
+      <ClientShell>{children}</ClientShell>
+    </LeaJourneysProvider>
+  )
 }

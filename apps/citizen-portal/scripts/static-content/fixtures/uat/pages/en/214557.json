@@ -1,0 +1,55 @@
+{
+  "id": 214557,
+  "meta": {
+    "type": "life_events.LifeEventPage",
+    "locale": "en",
+    "alias_of": null,
+    "detail_url": "https://govie-api-information-mediator-uat.apps.non-prod-02.3zuw.p1.openshiftapps.com/v2/pages/214557/",
+    "html_url": "https://www.uat.beta.gov.ie/en/life-events/order-a-marriage-certificate/",
+    "slug": "order-a-marriage-certificate",
+    "show_in_menus": true,
+    "seo_title": "",
+    "search_description": "",
+    "first_published_at": "2026-11-23T15:00:00Z",
+    "parent": {
+      "id": 207788,
+      "meta": {
+        "type": "life_events.LifeEventsLandingPage",
+        "detail_url": "https://govie-api-information-mediator-uat.apps.non-prod-02.3zuw.p1.openshiftapps.com/v2/pages/207788/",
+        "html_url": null
+      },
+      "title": "Life Events"
+    }
+  },
+  "title": "Order a marriage certificate",
+  "highlighted": false,
+  "category": null,
+  "body": [
+    {
+      "type": "paragraph",
+      "value": "<p data-block-key=\"851es\">Use this service to order a certified copy of your marriage certificate. You may need one to change your name or update your records.</p><h3 data-block-key=\"33b9k\">Getting ready to apply</h3><p data-block-key=\"13i9q\">Before you start, you will need:</p><ul><li data-block-key=\"cashj\">a verified MyGovID account</li><li data-block-key=\"edt1i\">your PPSN</li><li data-block-key=\"8t41l\">a debit or credit card - the fee is 20 for each certified copy</li></ul><p data-block-key=\"6vim0\">The certificate is issued as a secure PDF to your Messaging Inbox, usually within 5 working days. Paper copies by post are not available through this service.</p>",
+      "id": "7e387183-3335-48e7-871d-0fb9f725aa34"
+    },
+    {
+      "type": "button_link",
+      "value": [
+        {
+          "type": "external_link",
+          "value": {
+            "link_url": "https://journey.uat.services.gov.ie/journey/c6ec9f96-903d-4610-b830-f66f9cb69602",
+            "link_text": "Start application"
+          },
+          "id": "9fa125fd-2d43-4682-a8b0-afda25648bda"
+        }
+      ],
+      "id": "91a81554-c727-49a8-a780-ab08bd6be2b2"
+    },
+    {
+      "type": "paragraph",
+      "value": "<h3 data-block-key=\"851es\">How long it takes</h3><p data-block-key=\"279h2\">This application takes approximately 5 minutes to complete.</p><h3 data-block-key=\"116l6\">When you can apply</h3><p data-block-key=\"49jpc\">Any time after the marriage is registered. For a civil marriage, the registrar registers it. For a religious or secular marriage, the couple must bring the marriage registration form to a civil registration service within 1 month.</p><h3 data-block-key=\"99ihj\">What happens next</h3><p data-block-key=\"8htr1\">You'll get a message when we receive your request, and another while it's being processed.</p><h3 data-block-key=\"3eog9\">Order in person or by post</h3><p data-block-key=\"c743t\">You can also order a certificate at any civil registration service, or by post from the General Register Office. Bring photo ID and the details of the marriage: both full names before marriage, the date of marriage (or an approximate date) and the place where it took place. The same €20 fee applies.</p><p data-block-key=\"6refj\"><a href=\"https://www2.hse.ie/services/civil-registration-services/\">Find a civil registration service</a></p>",
+      "id": "9e16c25c-4127-42a9-8059-57256316ded9"
+    }
+  ],
+  "services": [],
+  "guidance": []
+}

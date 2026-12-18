@@ -4,6 +4,7 @@ import type { Kysely } from "kysely";
 import type { Pool } from "pg";
 import { createDbFromPool, createPool, type DbCoreConfig } from "./db.js";
 import { type DbEnv, getSslConfig } from "./env-connection.js";
+import { guardPool } from "./pool-guard.js";
 
 export type FastifyKyselyOptions = DbCoreConfig & {
   /**
@@ -29,7 +30,8 @@ export const fastifyKysely: FastifyPluginAsync<FastifyKyselyOptions> = fp(
   async (app: FastifyInstance, opts: FastifyKyselyOptions) => {
     const decoratorName = opts.decoratorName ?? "db";
     const ownsPool = opts.existingPool === undefined;
-    const pool = opts.existingPool ?? createPool(opts);
+    // A reused pool is guarded by its owner.
+    const pool = opts.existingPool ?? guardPool(createPool(opts), app.log);
     const db: Kysely<unknown> = createDbFromPool(pool, { log: opts.log });
 
     app.decorate(decoratorName, db);

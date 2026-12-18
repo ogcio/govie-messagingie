@@ -4,7 +4,12 @@ import {
   discoveryContentSchema,
 } from "../../../src/lib/discovery/index.ts"
 import { createWagtailClient, type Transport } from "../wagtail/index.ts"
-import { allPages, discoverTree, findTranslations } from "./discover.ts"
+import {
+  allPages,
+  discoverTree,
+  dropUncategorised,
+  findTranslations,
+} from "./discover.ts"
 import { IssueCollector } from "./issues.ts"
 import { buildLinkTargets } from "./links.ts"
 import { mapContent } from "./map.ts"
@@ -24,7 +29,10 @@ export async function buildDiscoveryContent(options: {
   const client = createWagtailClient(options.transport)
   const issues = new IssueCollector()
 
-  const raw = await discoverTree(client, options.indexPageId)
+  const raw = dropUncategorised(
+    await discoverTree(client, options.indexPageId),
+    issues,
+  )
   const translations = await findTranslations(client, allPages(raw), issues)
   const tree = validateTree(raw, translations, issues)
   if (!tree) return { issues }

@@ -11,7 +11,10 @@ import {
 } from "vitest";
 import { createUpdateProfileDetails } from "~/services/profiles/create-update-profile-details.js";
 import { createProfile } from "~/services/profiles/sql/create-profile.js";
-import { lookupProfile } from "~/services/profiles/sql/lookup-profile.js";
+import {
+  lookupProfile,
+  lookupProfilesBulk,
+} from "~/services/profiles/sql/lookup-profile.js";
 import {
   DATABASE_TEST_URL_KEY,
   getPoolFromConnectionString,
@@ -89,6 +92,45 @@ describe("lookupProfile", () => {
       exists: false,
       profileId: undefined,
       profileDetailId: undefined,
+    });
+  });
+
+  describe("when several active profiles share an email", () => {
+    const sharedEmail = `${randomUUID().substring(0, 8)}@example.com`;
+    const oldProfile = {
+      ...sampleProfile,
+      id: randomUUID().substring(0, 12),
+      email: sharedEmail,
+    };
+    const newProfile = {
+      ...sampleProfile,
+      id: randomUUID().substring(0, 12),
+      email: sharedEmail,
+    };
+
+    beforeAll(async () => {
+      const setupClient = await pool.connect();
+      await createProfile(setupClient, oldProfile);
+      await createProfile(setupClient, newProfile);
+      await setupClient.query(
+        "UPDATE profiles SET created_at = $2 WHERE id = $1",
+        [oldProfile.id, "2020-01-01T00:00:00Z"],
+      );
+      await setupClient.query(
+        "UPDATE profiles SET created_at = $2 WHERE id = $1",
+        [newProfile.id, "2024-01-01T00:00:00Z"],
+      );
+      setupClient.release();
+    });
+
+    it("lookupProfile picks the newest profile", async () => {
+      const result = await lookupProfile(client, sharedEmail);
+      expect(result.profileId).toBe(newProfile.id);
+    });
+
+    it("lookupProfilesBulk picks the newest profile", async () => {
+      const result = await lookupProfilesBulk(client, [sharedEmail]);
+      expect(result.get(sharedEmail)?.profileId).toBe(newProfile.id);
     });
   });
 });

@@ -18,6 +18,10 @@ auth:bearer {
   token: {{accessToken}}
 }
 
+assert {
+  res.status: eq 200
+}
+
 docs {
   Cleans up all created providers
 }

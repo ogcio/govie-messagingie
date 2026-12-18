@@ -72,6 +72,8 @@ export default defineConfig({
       },
 
   use: {
+    // A stuck click fails fast instead of consuming the 58-minute global budget
+    actionTimeout: 30_000,
     screenshot: "only-on-failure",
     video: "retain-on-failure",
     baseURL,

@@ -1,17 +1,28 @@
 import { expect, type Page, test } from "@playwright/test"
-import { contacts, users } from "../fixtures"
+import { contacts, urls, users } from "../fixtures"
 import { authenticateUser } from "../helpers/auth"
 import { createPageWithVideo } from "../helpers/browser-context"
+import { recordFailureEvidence } from "../helpers/failure-evidence"
 import { loginAsCitizen } from "../helpers/user-auth.helper"
 import { clickButton, logout } from "../utils/functions"
 import { sendMessageAndVerify } from "../utils/message-helpers"
 
+const ADMIN_URL = urls.admin
+
+const templateName = "{{publicName}} {{ppsn}} {{email}}"
+
 let page: Page
+let attachOnFailure: ReturnType<typeof recordFailureEvidence>
 
 test.describe("User Messages page", () => {
   test.beforeAll(async ({ browser }) => {
     page = await createPageWithVideo(browser)
+    attachOnFailure = recordFailureEvidence(page)
     await authenticateUser(page)
+  })
+
+  test.afterEach(async () => {
+    await attachOnFailure(test.info())
   })
 
   test.afterAll(async () => {
@@ -19,10 +30,22 @@ test.describe("User Messages page", () => {
   })
 
   test("a user can see variables in a message @smoke @regression", async () => {
-    await page.selectOption(
-      "select#template-select",
-      "{{publicName}} {{ppsn}} {{email}}",
-    )
+    // Test starts on the message template page as the template selection dropdown only lists the 100 most recently created templates. 
+    // Payment E2E tests create a template on each run without deleting it once it is nolonger needed, so the specific template to test variables may not be in the dropdown.
+    // Instead, we search for it by name and click "Use this template" to get to the send message page. 
+    // This avoids needing to manually delete templates occasionally to keep the dropdown list short enough to find the template we use to test.
+
+    await page.goto(`${ADMIN_URL}/en/message-templates`)
+
+    await page.getByRole("textbox", { name: "search" }).fill(templateName)
+    await page.getByRole("button", { name: "Search" }).click()
+
+    await   page
+      .getByRole("row")
+      .filter({ hasText: templateName })
+      .getByRole("link", { name: "Use this template" })
+      .click()
+
     await clickButton(page, "Continue to recipients")
 
     await page.waitForLoadState("domcontentloaded")

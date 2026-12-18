@@ -26,6 +26,13 @@ test.describe("User Visual Regression", () => {
     await page.goto("/")
     await page.getByRole("textbox", { name: "Search" }).fill("1234567890")
     await page.getByRole("textbox", { name: "Search" }).press("Enter")
+    // Snapshot the searched page. Capturing before the search lands records
+    // a taller inbox, which is how this check came out 1280x755 against the
+    // 1280x720 no-results baseline.
+    await expect(
+      page.getByRole("heading", { name: "No messages match your search" }),
+    ).toBeVisible()
+    await expect(page).toHaveURL(/search=1234567890/)
     await expectSettledScreenshot(page, "user-inbox.png")
   })
 
@@ -71,14 +78,5 @@ test.describe("User Visual Regression", () => {
       "Life Events",
     )
     await expectSettledScreenshot(page, "user-dashboard-discovery.png")
-  })
-
-  test("dashboard discovery child starting school page visual snapshot @visual", async () => {
-    await navigateAndVerifyHeading(
-      page,
-      `${DASHBOARD_URL}/en/discovery/child-starting-school`,
-      "Child starting school",
-    )
-    await expectSettledScreenshot(page, "user-dashboard-discovery-child-starting-school.png")
   })
 })

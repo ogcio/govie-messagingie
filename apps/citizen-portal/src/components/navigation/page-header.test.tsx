@@ -274,10 +274,14 @@ describe("PageHeader", () => {
     expect(screen.getAllByText("Dashboard").length).toBeGreaterThan(0)
   })
 
-  it("honours an explicit title override (used by onboarding shell)", () => {
+  it("titles the onboarding variant Onboarding with LEA off", () => {
     mockPathname = "/onboarding"
     render(
-      <PageHeader publicName='Jane' onSignOut={() => {}} title='Onboarding' />,
+      <PageHeader
+        publicName='Jane'
+        onSignOut={() => {}}
+        variant='onboarding'
+      />,
     )
     expect(screen.getByText("Onboarding")).toBeInTheDocument()
   })
@@ -375,7 +379,11 @@ describe("PageHeader", () => {
     links.show = false
     mockPathname = "/onboarding"
     render(
-      <PageHeader publicName='Jane' onSignOut={() => {}} title='Onboarding' />,
+      <PageHeader
+        publicName='Jane'
+        onSignOut={() => {}}
+        variant='onboarding'
+      />,
     )
     expect(unreadHook).toHaveBeenCalledWith(false)
     expect(unreadHook).not.toHaveBeenCalledWith(true)
@@ -458,6 +466,25 @@ describe("PageHeader", () => {
     )
     const gaeilge = screen.getAllByRole("link", { name: "Gaeilge" })[0]
     expect(gaeilge).toHaveAttribute("href", "/onboarding?ga")
+  })
+
+  it("keeps the drawer destinations in the page language on a no-locale route", () => {
+    mockPathname = "/onboarding"
+    mockLocale = "en"
+    render(<PageHeader publicName='Jane' onSignOut={() => {}} locale='ga' />)
+
+    const dashboardCrossZone = screen
+      .getAllByRole("link", { name: "Dashboard" })
+      .find((a) =>
+        a.getAttribute("href")?.startsWith("http://dashboard.local.test:8080/"),
+      )
+    expect(dashboardCrossZone).toHaveAttribute(
+      "href",
+      "http://dashboard.local.test:8080/ga/my-dashboard",
+    )
+    expect(
+      screen.getByRole("link", { name: /Messages/ }).getAttribute("href"),
+    ).toMatch(/\/ga\/messages$/)
   })
 
   describe("deployment-topology gating (AB#39580)", () => {

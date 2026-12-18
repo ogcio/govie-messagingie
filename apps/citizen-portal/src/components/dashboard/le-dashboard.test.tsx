@@ -48,6 +48,7 @@ vi.mock("@/components/submissions/use-submissions", () => ({
   }),
 }))
 
+import { LeaJourneysProvider } from "@/components/submissions/application-status"
 import { LeDashboard } from "./le-dashboard"
 
 const submission = (id: string, title: string): Submission => ({
@@ -68,10 +69,12 @@ const lifeEvents = ["birth", "school", "home", "bereaved"].map((slug) => ({
   icon: "home",
 }))
 
-function renderDashboard() {
+function renderDashboard(leaJourneyIds: string[] = []) {
   return render(
     <NextIntlClientProvider locale='en' messages={en}>
-      <LeDashboard lifeEvents={lifeEvents} />
+      <LeaJourneysProvider journeyIds={leaJourneyIds}>
+        <LeDashboard lifeEvents={lifeEvents} />
+      </LeaJourneysProvider>
     </NextIntlClientProvider>,
   )
 }
@@ -131,6 +134,39 @@ describe("LeDashboard", () => {
     expect(
       within(section).getByRole("link", { name: "View all applications" }),
     ).toHaveAttribute("href", "/en/my-submissions")
+  })
+
+  it("shows a decision on LEA journeys' applications and a neutral status on others", () => {
+    state.submissions = [
+      {
+        ...submission("a", "Application a"),
+        journeyId: "lea",
+        status: "completed",
+      },
+      {
+        ...submission("b", "Application b"),
+        journeyId: "lea",
+        status: "cancelled",
+      },
+      {
+        ...submission("c", "Application c"),
+        journeyId: "other",
+        status: "completed",
+      },
+    ]
+    renderDashboard(["lea"])
+    const section = screen.getByRole("region", { name: "Recent applications" })
+    const [approved, rejected, completed] =
+      within(section).getAllByRole("listitem")
+    expect(
+      within(approved).getByText("Approved").closest(".gi-tag"),
+    ).toHaveClass("gi-tag-success")
+    expect(
+      within(rejected).getByText("Rejected").closest(".gi-tag"),
+    ).toHaveClass("gi-tag-error")
+    expect(
+      within(completed).getByText("Completed").closest(".gi-tag"),
+    ).toHaveClass("gi-tag-default")
   })
 
   it("hides View all when there are three or fewer applications", () => {

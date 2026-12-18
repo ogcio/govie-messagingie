@@ -6,6 +6,7 @@ import {
   PostgresDialect,
 } from "kysely";
 import { Pool, type PoolConfig } from "pg";
+import { MAX_CONNECTION_LIFETIME_SECONDS } from "./pool-guard.js";
 
 /**
  * Connection configuration for {@link createDb}. Mirrors the discrete
@@ -47,6 +48,7 @@ export const createPool = (config: DbCoreConfig): Pool => {
     return new Pool({
       connectionString: config.connectionString,
       ssl: config.ssl ?? false,
+      maxLifetimeSeconds: MAX_CONNECTION_LIFETIME_SECONDS,
       ...config.pool,
     });
   }
@@ -58,6 +60,7 @@ export const createPool = (config: DbCoreConfig): Pool => {
     password: config.password,
     database: config.database,
     ssl: config.ssl ?? false,
+    maxLifetimeSeconds: MAX_CONNECTION_LIFETIME_SECONDS,
     ...config.pool,
   });
 };

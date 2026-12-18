@@ -1,0 +1,124 @@
+{
+  "id": 214551,
+  "meta": {
+    "type": "life_events.LifeEventPage",
+    "locale": "en",
+    "alias_of": null,
+    "detail_url": "https://govie-api-information-mediator-uat.apps.non-prod-02.3zuw.p1.openshiftapps.com/v2/pages/214551/",
+    "html_url": "https://www.uat.beta.gov.ie/en/life-events/death-of-a-loved-one/",
+    "slug": "death-of-a-loved-one",
+    "show_in_menus": true,
+    "seo_title": "",
+    "search_description": "",
+    "first_published_at": "2026-11-23T14:45:00Z",
+    "parent": {
+      "id": 207788,
+      "meta": {
+        "type": "life_events.LifeEventsLandingPage",
+        "detail_url": "https://govie-api-information-mediator-uat.apps.non-prod-02.3zuw.p1.openshiftapps.com/v2/pages/207788/",
+        "html_url": null
+      },
+      "title": "Life Events"
+    }
+  },
+  "title": "Death of a loved one",
+  "highlighted": false,
+  "category": "Bereavement",
+  "body": [
+    {
+      "type": "paragraph",
+      "value": "<p data-block-key=\"gk762\">Registering a death, ordering a death certificate, and the practical, financial and legal steps that follow.</p>",
+      "id": "89b4b8bf-6360-4695-80a3-c5e6b43cb656"
+    }
+  ],
+  "services": [
+    {
+      "type": "service",
+      "value": {
+        "link": [
+          {
+            "type": "external_link",
+            "value": {
+              "link_url": "https://journey.uat.services.gov.ie/journey/0a1e7dc1-e37c-471e-ab9d-48580681712d",
+              "link_text": "Register a death"
+            },
+            "id": "20a88a51-c5c2-44db-a778-d91e50b643ed"
+          }
+        ],
+        "description": "Register the death of a family member or someone close to you. It is free to register."
+      },
+      "id": "46d5f825-0dd5-4d71-9a42-108bc243f571"
+    },
+    {
+      "type": "service",
+      "value": {
+        "link": [
+          {
+            "type": "internal_link",
+            "value": {
+              "page": 214553,
+              "link_text": "Order a death certificate",
+              "url": "https://www.uat.beta.gov.ie/en/life-events/order-a-death-certificate/",
+              "api_url": "https://govie-api-information-mediator-uat.apps.non-prod-02.3zuw.p1.openshiftapps.com/v2/pages/214553/"
+            },
+            "id": "534c0574-4e10-43df-b834-0e9666e8a001"
+          }
+        ],
+        "description": "Order a certified copy of a death certificate from the General Register Office. The fee is €20."
+      },
+      "id": "6fb4c5b7-252a-4c9e-946b-f4b44fa4bb06"
+    },
+    {
+      "type": "service",
+      "value": {
+        "link": [
+          {
+            "type": "external_link",
+            "value": {
+              "link_url": "https://www.gov.ie/en/department-of-social-protection/services/register-a-birth-in-ireland/",
+              "link_text": "Notify institutions"
+            },
+            "id": "c3684c86-9b1c-4e13-a783-f36d16105271"
+          }
+        ],
+        "description": "Tell banks, utilities, and other organisations about the death."
+      },
+      "id": "bf2ca6e8-9f5d-4dcc-b9d7-b4b6138378ea"
+    },
+    {
+      "type": "service",
+      "value": {
+        "link": [
+          {
+            "type": "external_link",
+            "value": {
+              "link_url": "https://www.courts.ie/hubs/probate",
+              "link_text": "Legal issues and probate"
+            },
+            "id": "31a88d69-0983-4229-9553-c7fcb7030df0"
+          }
+        ],
+        "description": "Dealing with the estate, a will, and probate."
+      },
+      "id": "3f97b5cb-eec7-492f-81e2-9c432a4015c6"
+    },
+    {
+      "type": "service",
+      "value": {
+        "link": [
+          {
+            "type": "external_link",
+            "value": {
+              "link_url": "https://www.revenue.ie/en/life-events-and-personal-circumstances/death-and-bereavement/index.aspx",
+              "link_text": "Tax"
+            },
+            "id": "21bf74f9-8ba1-4617-9da0-3ea1b996fb21"
+          }
+        ],
+        "description": "Finalising tax affairs and transferring tax credits after a death."
+      },
+      "id": "f37266d4-4790-42ab-9561-28002bda4fa8"
+    }
+  ],
+  "guidance": []
+}

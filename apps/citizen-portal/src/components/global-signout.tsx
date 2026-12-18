@@ -8,7 +8,6 @@ import { Suspense, useEffect, useRef, useState } from "react"
 import { CssSpinner } from "@/components/css-spinner"
 import { env } from "@/env/env.client"
 import {
-  isFormsIntegrationEnabled,
   isJourneyIntegrationEnabled,
   isPaymentsIntegrationEnabled,
 } from "@/lib/feature-config"
@@ -143,9 +142,9 @@ export function buildIframeUrlList(role: string | null) {
     urls.push(buildLegacyApplicationSignoutUrl(env.NEXT_PUBLIC_JOURNEY_URL))
   }
 
-  if (isFormsIntegrationEnabled()) {
-    urls.push(buildNewApplicationSignoutUrl(env.NEXT_PUBLIC_FORMS_URL))
-  }
+  // Forms is not cleared from a hidden frame. In production it is on another
+  // site, so the frame would not carry its cookies. The completion page sends
+  // the browser there instead.
 
   // Admin apps also keep their own sessions, but only public servants ever
   // have one — skip them entirely for citizens.

@@ -20,6 +20,12 @@ test.describe("User Discovery page", () => {
 
       await page.goto(`${DASHBOARD_URL}/en/discovery`)
       await expect(page).toHaveURL(`${DASHBOARD_URL}/en/discovery`)
+      // Let the page render before the next test navigates on the shared page,
+      // otherwise that goto can abort this navigation (net::ERR_ABORTED).
+      await expect(
+        page.getByRole("heading", { name: "Life Events" }),
+      ).toBeVisible()
+      await page.waitForLoadState("load")
     })
 
     test("a user can view all discovery pages without errors @regression", async () => {

@@ -1,0 +1,133 @@
+{
+  "id": 214556,
+  "meta": {
+    "type": "life_events.LifeEventPage",
+    "locale": "ga",
+    "alias_of": {
+      "id": 214555,
+      "meta": {
+        "type": "life_events.LifeEventPage",
+        "detail_url": "https://govie-api-information-mediator-uat.apps.non-prod-02.3zuw.p1.openshiftapps.com/v2/pages/214555/",
+        "html_url": null
+      },
+      "title": "Marriage"
+    },
+    "detail_url": "https://govie-api-information-mediator-uat.apps.non-prod-02.3zuw.p1.openshiftapps.com/v2/pages/214556/",
+    "html_url": "https://www.uat.beta.gov.ie/ga/life-events/marriage-demo/",
+    "slug": "marriage-demo",
+    "show_in_menus": true,
+    "seo_title": "",
+    "search_description": "",
+    "first_published_at": "2026-11-23T15:00:00Z",
+    "parent": {
+      "id": 207789,
+      "meta": {
+        "type": "life_events.LifeEventsLandingPage",
+        "detail_url": "https://govie-api-information-mediator-uat.apps.non-prod-02.3zuw.p1.openshiftapps.com/v2/pages/207789/",
+        "html_url": null
+      },
+      "title": "Life Events GA"
+    }
+  },
+  "title": "Marriage",
+  "highlighted": false,
+  "category": null,
+  "body": [
+    {
+      "type": "paragraph",
+      "value": "<p data-block-key=\"lxkjt\">Giving notice of your marriage, ordering a marriage certificate, and the practical changes that follow.</p>",
+      "id": "189cd0cc-c454-41b1-86d3-2b5387db7341"
+    }
+  ],
+  "services": [
+    {
+      "type": "service",
+      "value": {
+        "link": [
+          {
+            "type": "external_link",
+            "value": {
+              "link_url": "https://www.gov.ie/en/department-of-social-protection/services/get-married-in-ireland/#marriage-notification-appointment",
+              "link_text": "Book a marriage notification appointment"
+            },
+            "id": "28c02bf8-8b7d-42e7-b9a5-88ab671e5e19"
+          }
+        ],
+        "description": "Give at least 3 months' notice in person at a civil registration service. The non-refundable fee is €200."
+      },
+      "id": "7d76d4ec-44f3-45f3-bf71-b938b172adde"
+    },
+    {
+      "type": "service",
+      "value": {
+        "link": [
+          {
+            "type": "internal_link",
+            "value": {
+              "page": 214558,
+              "link_text": "Order a marriage certificate",
+              "url": "https://www.uat.beta.gov.ie/ga/life-events/order-a-marriage-certificate/",
+              "api_url": "https://govie-api-information-mediator-uat.apps.non-prod-02.3zuw.p1.openshiftapps.com/v2/pages/214558/"
+            },
+            "id": "4faf764e-d6d6-467e-aee6-d908f9e76b21"
+          }
+        ],
+        "description": "Order a certified copy of a marriage certificate from the General Register Office. The fee is €20."
+      },
+      "id": "f13d2591-09b3-40e0-bf95-23f03515ff4f"
+    },
+    {
+      "type": "service",
+      "value": {
+        "link": [
+          {
+            "type": "external_link",
+            "value": {
+              "link_url": "https://journey.uat.services.gov.ie/journey/c6ec9f96-903d-4610-b830-f66f9cb69602",
+              "link_text": "Register your marriage"
+            },
+            "id": "eaa2eaea-a987-4ad1-bba5-0064a4c383e2"
+          }
+        ],
+        "description": "Return your marriage registration form to a civil registration service within 1 month of a religious or secular ceremony. It is free to register."
+      },
+      "id": "af5b3b19-be73-4556-a41b-563435e6208a"
+    },
+    {
+      "type": "service",
+      "value": {
+        "link": [
+          {
+            "type": "external_link",
+            "value": {
+              "link_url": "https://www.revenue.ie/en/life-events-and-personal-circumstances/marital-status/marriage-and-civil-partnerships/index.aspx",
+              "link_text": "Inform Revenue"
+            },
+            "id": "b3a905c8-392f-419f-be7d-793c3c360c12"
+          }
+        ],
+        "description": "Update your civil status with Revenue through myAccount so your tax credits and assessment are correct."
+      },
+      "id": "06328456-4cf2-4d5c-b36d-86f04fac354a"
+    },
+    {
+      "type": "service",
+      "value": {
+        "link": [
+          {
+            "type": "external_link",
+            "value": {
+              "link_url": "https://www.ireland.ie/en/dfa/passports/documentary-requirements/adult/#change-information",
+              "link_text": "Change your name on your passport"
+            },
+            "id": "b1c1b90c-c2e9-4a47-a5a5-f43a9e9955e4"
+          }
+        ],
+        "description": "If you want to change your name, you can apply through Passport Online."
+      },
+      "id": "12cd6c2e-9999-42b0-b156-9ea788e7545d"
+    }
+  ],
+  "guidance": [],
+  "_translation_of": 214555
+}

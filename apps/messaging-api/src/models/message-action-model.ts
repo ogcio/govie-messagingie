@@ -1,5 +1,15 @@
 import { BaseModel, type Kysely, sql } from "@ogcio/db-core";
 import type { DB } from "../db/schema.js";
+import type { StoredMessageMetadata } from "../types/messages.js";
+import type { SecurityLevels } from "../types/security-levels.js";
+
+// What a Link landing is checked and labelled with
+type LandingTarget = {
+  recipientUserId: string;
+  organizationId: string;
+  securityLevel: SecurityLevels;
+  metadata: StoredMessageMetadata | null;
+};
 
 /**
  * Data-access model backing the `message-actions` domain (read-status
@@ -25,6 +35,23 @@ export class MessageActionModel extends BaseModel<DB, "messages"> {
       organizationId: string;
     }>`
     select user_id as "recipientUserId", organisation_id as "organizationId" from messages where id = ${messageId} AND deleted_at IS NULL AND erased_at IS NULL
+    `.execute(this.db);
+    return rows.at(0);
+  }
+
+  /**
+   * The non-deleted message a Link landing lands on: its recipient,
+   * organisation, Security level and stored metadata.
+   */
+  async findLandingTarget(
+    messageId: string,
+  ): Promise<LandingTarget | undefined> {
+    const { rows } = await sql<LandingTarget>`
+    select m.user_id as "recipientUserId", m.organisation_id as "organizationId",
+      m.security_level as "securityLevel", mm.metadata
+    from messages m
+    left join message_metadata mm on mm.message_id = m.id
+    where m.id = ${messageId} AND m.deleted_at IS NULL AND m.erased_at IS NULL
     `.execute(this.db);
     return rows.at(0);
   }

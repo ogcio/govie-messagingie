@@ -2,7 +2,7 @@
 #
 # Identical to the production Dockerfile except for the runner base image: this
 # one uses the public `node:26-alpine3.24` instead of the hardened
-# `dhi.io/node:26-alpine3.24` mirror in ECR, which needs AWS credentials most
+# `dhi.io/node:26-alpine3.23` mirror in ECR, which needs AWS credentials most
 # developers do not have locally.
 #
 # Keep this file in sync with ./Dockerfile. The ONLY line that should ever

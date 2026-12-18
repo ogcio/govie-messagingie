@@ -1,0 +1,74 @@
+{
+  "id": 214561,
+  "meta": {
+    "type": "life_events.LifeEventPage",
+    "locale": "en",
+    "alias_of": null,
+    "detail_url": "https://govie-api-information-mediator-uat.apps.non-prod-02.3zuw.p1.openshiftapps.com/v2/pages/214561/",
+    "html_url": "https://www.uat.beta.gov.ie/en/life-events/apply-for-social-housing-support/",
+    "slug": "apply-for-social-housing-support",
+    "show_in_menus": true,
+    "seo_title": "",
+    "search_description": "",
+    "first_published_at": "2026-11-23T15:23:00Z",
+    "parent": {
+      "id": 207788,
+      "meta": {
+        "type": "life_events.LifeEventsLandingPage",
+        "detail_url": "https://govie-api-information-mediator-uat.apps.non-prod-02.3zuw.p1.openshiftapps.com/v2/pages/207788/",
+        "html_url": null
+      },
+      "title": "Life Events"
+    }
+  },
+  "title": "Apply for social housing support",
+  "highlighted": false,
+  "category": null,
+  "body": [
+    {
+      "type": "paragraph",
+      "value": "<p data-block-key=\"gpdf9\">Use this service to apply to your local authority for social housing support. They will assess your household's income and housing need to see if you qualify.</p><h3 data-block-key=\"dnfh9\">Check if you qualify</h3><p data-block-key=\"dosre\">To get social housing support, you usually need to:</p><ul><li data-block-key=\"24vvn\">have a long-term legal right to live in Ireland</li><li data-block-key=\"89g0b\">have a household income below your local authority's threshold</li><li data-block-key=\"akpnb\">have a housing need and no suitable alternative accommodation</li><li data-block-key=\"56cdb\">be aged 18 or over</li></ul><p data-block-key=\"3ph0q\">If you want to live in a different area from where you live now, you may need to show a local connection, such as family, work or education.</p>",
+      "id": "ef0cfcd7-6129-4847-b4d4-0384059e3722"
+    },
+    {
+      "type": "button_link",
+      "value": [
+        {
+          "type": "external_link",
+          "value": {
+            "link_url": "https://www.uat.beta.gov.ie/en/eligibility-checker/",
+            "link_text": "Check if you qualify"
+          },
+          "id": "3d3ca793-c5a7-4276-bfb0-9193b95d8616"
+        }
+      ],
+      "id": "90fb67e3-2297-4675-8402-c4920b1e75d1"
+    },
+    {
+      "type": "paragraph",
+      "value": "<h3 data-block-key=\"gpdf9\">Getting ready to apply</h3><p data-block-key=\"d3f5q\">Before you start, you will need:</p><ul><li data-block-key=\"djj85\">a verified MyGovID account</li><li data-block-key=\"19pl8\">the PPSN of everyone in your household, including children</li><li data-block-key=\"ajema\">proof of identity, address and income for your household, such as payslips or social welfare statements</li></ul><p data-block-key=\"euv9\">This online application covers all local authorities. You can save it as a draft and come back to it later.</p>",
+      "id": "ee330487-06fc-44f4-914f-bccc09e668f5"
+    },
+    {
+      "type": "button_link",
+      "value": [
+        {
+          "type": "external_link",
+          "value": {
+            "link_url": "https://journey.uat.services.gov.ie/journey/e6a11279-bd7e-4d99-8d99-8afe222dabf8",
+            "link_text": "Start application"
+          },
+          "id": "fe3d6784-b76e-4dab-850f-a58818693f76"
+        }
+      ],
+      "id": "a5b49086-2825-476d-b64e-4a5601cb36ea"
+    },
+    {
+      "type": "paragraph",
+      "value": "<h3 data-block-key=\"gpdf9\">How long it takes</h3><p data-block-key=\"f4hq3\">This application takes approximately 15 minutes to complete.</p><h3 data-block-key=\"ftuv\">When you can apply</h3><p data-block-key=\"3o0rp\">You can apply at any time. You can only apply to one local authority at a time - the one in the area where you want to live.</p><h3 data-block-key=\"1v3h\">What happens next</h3><p data-block-key=\"dioe1\">You'll get a message when your local authority receives your application. They have 12 weeks from receiving a complete application to decide if you qualify, and will contact you if they need more information.</p>",
+      "id": "b587f62f-c52e-4dba-81f2-cc9dbca536bd"
+    }
+  ],
+  "services": [],
+  "guidance": []
+}

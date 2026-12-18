@@ -39,7 +39,7 @@ services:
       retries: 5
 
   clamav:
-    image: clamav/clamav:1.5.3
+    image: clamav/clamav:1.5.5
     platform: linux/amd64
     restart: always
     ports:

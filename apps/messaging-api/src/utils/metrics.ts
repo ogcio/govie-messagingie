@@ -2,6 +2,7 @@ import { getMetric } from "@ogcio/o11y-sdk-node";
 import type { FastifyBaseLogger } from "fastify";
 import type { Pool } from "pg";
 import { getPendingJobPerOrganization } from "../services/jobs/job-service.js";
+import type { ActionPerformedLabels } from "../types/action-performed.js";
 import type { MessageSentLabels } from "../types/message-sent.js";
 
 /// Metric to track the number of messages sent, tagged by organization ID.
@@ -23,6 +24,17 @@ export const bbMessageSentCounter = getMetric<"counter", MessageSentLabels>(
     options: { unit: "{message}" },
   },
 );
+
+/// Citizen actions, per the o11y contract bb.action.performed; MessagingIE
+/// counts Link landings.
+export const bbActionPerformedCounter = getMetric<
+  "counter",
+  ActionPerformedLabels
+>("counter", {
+  meterName: "message_actions",
+  metricName: "bb.action.performed",
+  options: { unit: "{action}" },
+});
 
 /// Metric to track the number of messages read, tagged by organization ID.
 export const messagesReadCounter = getMetric<

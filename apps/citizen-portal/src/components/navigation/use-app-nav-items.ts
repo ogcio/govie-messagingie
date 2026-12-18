@@ -3,6 +3,7 @@
 import { useCrossZoneLink } from "@citizen-portal/shared"
 import { useTranslations } from "next-intl"
 import { useActiveLocale } from "@/hooks/use-active-locale"
+import type { Locale } from "@/i18n/locale"
 import { isLeaEnabled, isZoneEnabled } from "@/lib/feature-config"
 
 export type AppNavItemId =
@@ -17,8 +18,9 @@ export interface AppNavItem {
   href: string
 }
 
-export function useAppNavItems(): AppNavItem[] {
-  const locale = useActiveLocale()
+export function useAppNavItems(localeOverride?: Locale): AppNavItem[] {
+  const activeLocale = useActiveLocale()
+  const locale = localeOverride ?? activeLocale
   const t = useTranslations("navigation.header.drawer")
   const crossZone = useCrossZoneLink()
   const lea = isLeaEnabled()

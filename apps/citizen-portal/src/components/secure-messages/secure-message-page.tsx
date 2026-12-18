@@ -4,12 +4,18 @@ import {
   type SagFetchError,
   useAuth,
   useGatewayFetch,
+  useGatewayMutation,
 } from "@ogcio/sag-client/react"
 import { usePathname, useRouter, useSearchParams } from "next/navigation"
 import { useEffect, useMemo, useRef } from "react"
+import { messagesApi } from "@/api/messages"
 import { type Profile, profileApi } from "@/api/profile"
 import { AccountLinkingView } from "./account-linking-view"
 import { ServiceError } from "./service-error"
+
+// Query param marking a Secure notification link, e.g.
+// /en/secure-messages?id=<messageId>&landing=secure_message
+const LANDING_PARAM = "landing"
 
 interface PartialMessage {
   recipientUserId: string
@@ -57,6 +63,12 @@ export function SecureMessagePage() {
   const messageId = searchParams.get("id")
   const { user } = useAuth()
   const hasRedirected = useRef(false)
+  const isLinkLanding = searchParams.has(LANDING_PARAM)
+
+  const { trigger: recordLanding } = useGatewayMutation(
+    messageId ? messagesApi.landingPath(messageId) : null,
+    { method: "POST" },
+  )
 
   // 1. Try fetching the message with user token
   const {
@@ -190,12 +202,17 @@ export function SecureMessagePage() {
 
     if (flowState.step === "redirect-to-message") {
       hasRedirected.current = true
+      // The Recipient followed the notification link: count the Link landing
+      // without ever holding up their message
+      if (isLinkLanding) {
+        recordLanding().catch(() => {})
+      }
       router.replace(`${localePath}/messages?id=${flowState.messageId}`)
     } else if (flowState.step === "redirect-to-home") {
       hasRedirected.current = true
       router.replace(`${localePath}/messages`)
     }
-  }, [flowState, router, localePath])
+  }, [flowState, router, localePath, isLinkLanding, recordLanding])
 
   if (!messageId) {
     return <ServiceError />

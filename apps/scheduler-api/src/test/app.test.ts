@@ -80,4 +80,12 @@ describe("app", () => {
 
     vi.doUnmock("@fastify/under-pressure");
   });
+
+  it("retires database connections after 30 minutes", async () => {
+    const { build } = await import("../app.js");
+    app = await build();
+    await app.ready();
+
+    expect(app.pg.pool.options.maxLifetimeSeconds).toBe(1800);
+  });
 });
